@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Technical skills of [Your Name] — MCA Student and Full Stack Developer. Programming, Frontend, Backend, Database, and Tools." />
+  <meta name="author" content="[Your Name]" />
+  <meta name="keywords" content="MCA, Full Stack Developer, Skills, Programming, Frontend, Backend, Database, Tools" />
+
+  <!-- Open Graph metadata -->
+  <meta property="og:title" content="Skills | [Your Name] Portfolio" />
+  <meta property="og:description" content="Technical skills of [Your Name] — MCA Student and Full Stack Developer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="skills.html" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <title>Skills | [Your Name] Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="theme-dark" id="top">
+  <!-- Skip to content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Twinkle stars background (dark mode) -->
+  <div class="stars-bg" id="stars-bg"></div>
+  <!-- Light theme background (morphing gradient blobs) -->
+  <div class="light-bg" id="light-bg">
+    <div class="light-blob"></div>
+    <div class="light-blob"></div>
+    <div class="light-blob"></div>
+  </div>
+
+  <!-- Cursor follower -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-blur" id="cursor-blur"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <div class="logo-mark">
+          <i data-lucide="code-2"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">[Your</span>
+          <span class="brand-accent">Name]</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="skills.html" class="nav-link active" target="_blank" rel="noopener noreferrer">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" target="_blank" rel="noopener noreferrer">Projects</a></li>
+        <li><a href="index.html#education" class="nav-link">Education</a></li>
+        <li><a href="index.html#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        <li><a href="login.html" class="nav-link btn btn-outline" target="_blank" rel="noopener noreferrer">Login</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <span class="toggle-text" id="toggle-text">Light</span>
+          <i data-lucide="sun" class="theme-icon sun-icon" style="display:none;"></i>
+          <i data-lucide="moon" class="theme-icon moon-icon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main-content">
+
+    <!-- Skills Page Header -->
+    <section class="section page-hero" aria-labelledby="page-heading">
+      <div class="container page-hero-content reveal">
+        <div class="page-badge">
+          <i data-lucide="code"></i>
+          <span>Technical Skills</span>
+        </div>
+        <h1 id="page-heading" class="page-title">My Technical <span class="page-title-accent">Skills</span></h1>
+        <p class="page-description">
+          Here's an overview of the tools and technologies I work with. Skill levels are honest and editable —
+          I believe in transparency about where I am and where I'm growing.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="skills-heading" class="section-title">Technical <span class="section-title-accent">Skills</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Tools and technologies I work with.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="code" class="category-icon"></i>
+              <h3 class="category-title">Programming</h3>
+              <span class="category-count">3 skills</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">C++</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">Python</span>
+                <span class="skill-badge" data-level="beginner">Beginner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="layout" class="category-icon"></i>
+              <h3 class="category-title">Frontend</h3>
+              <span class="category-count">4 skills</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">HTML5</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">CSS3</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">React</span>
+                <span class="skill-badge" data-level="learning">Learning</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="server" class="category-icon"></i>
+              <h3 class="category-title">Backend</h3>
+              <span class="category-count">3 skills</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">Node.js</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">Express.js</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">REST APIs</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="database" class="category-icon"></i>
+              <h3 class="category-title">Database</h3>
+              <span class="category-count">3 skills</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">MySQL</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">MongoDB</span>
+                <span class="skill-badge" data-level="beginner">Beginner</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">PostgreSQL</span>
+                <span class="skill-badge" data-level="beginner">Beginner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="tool" class="category-icon"></i>
+              <h3 class="category-title">Tools</h3>
+              <span class="category-count">3 skills</span>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">Git</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">GitHub</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">VS Code</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-note reveal">
+          <p><i data-lucide="info" class="note-icon"></i>
+            Skill levels (Beginner / Intermediate / Proficient / Learning) are intentionally honest and editable.
+            Update them in <code>skills.html</code> under the Skills section as you grow.
+          </p>
+        </div>
+
+        <div class="page-actions reveal" style="margin-top: var(--space-10); text-align: center;">
+          <a href="index.html" class="btn btn-outline">← Back to Home</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-mark">
+            <i data-lucide="code-2"></i>
+          </div>
+          <div class="logo-text">
+            <span class="brand-name">[Your</span>
+            <span class="brand-accent">Name]</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Building clean, maintainable web experiences.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <h4 class="footer-group-title">Quick Links</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="index.html#education">Education</a></li>
+            <li><a href="index.html#certifications">Certifications</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="login.html" target="_blank" rel="noopener noreferrer">Login</a></li>
+        </div>
+        <div class="footer-link-group">
+          <h4 class="footer-group-title">Connect</h4>
+          <ul class="footer-social">
+            <li><a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a></li>
+            <li><a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a></li>
+            <li><a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i></a></li>
+            <li><a href="#" aria-label="Email" target="_blank" rel="noopener noreferrer"><i data-lucide="mail"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; <span id="year">2026</span> [Your Name]. All rights reserved.
+        </p>
+        <a href="index.html#top" class="back-to-top" id="back-to-top" aria-label="Back to top">
+          <i data-lucide="arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scroll-progress.js"></script>
+  <script src="js/page-loader.js"></script>
+  <script src="js/magnetic-buttons.js"></script>
+  <script src="js/page-transitions.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Generate realistic twinkle stars + shooting stars
+    (function () {
+      const starsContainer = document.getElementById("stars-bg");
+      if (!starsContainer) return;
+
+      starsContainer.innerHTML = "";
+
+      const starCount = 120;
+      const depths = ["depth-1", "depth-2", "depth-3"];
+      const styles = ["slow", "fast"];
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star " + depths[Math.floor(Math.random() * depths.length)] + " " + styles[Math.floor(Math.random() * styles.length)];
+
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+
+        const depth = star.classList.contains("depth-1") ? 1 : star.classList.contains("depth-2") ? 2 : 3;
+        const size = Math.random() * (depth === 1 ? 2.5 : depth === 2 ? 1.8 : 1.2) + 0.5;
+        const opacity = Math.random() * 0.5 + (depth === 1 ? 0.4 : depth === 2 ? 0.3 : 0.2);
+        const glow = depth === 1 ? 8 : depth === 2 ? 5 : 3;
+        const duration = Math.random() * (depth === 1 ? 6 : depth === 2 ? 5 : 4) + 3;
+        const delay = Math.random() * 8;
+        const scale = Math.random() * 0.5 + 0.7;
+        const peakScale = scale + Math.random() * 0.3 + 0.1;
+
+        star.style.left = x + "%";
+        star.style.top = y + "%";
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.opacity = opacity;
+        star.style.setProperty("--duration", duration + "s");
+        star.style.setProperty("--delay", delay + "s");
+        star.style.setProperty("--opacity", opacity);
+        star.style.setProperty("--peak-opacity", Math.min(opacity + 0.4, 1));
+        star.style.setProperty("--scale", scale);
+        star.style.setProperty("--peak-scale", peakScale);
+        star.style.setProperty("--glow", glow + "px");
+
+        starsContainer.appendChild(star);
+      }
+
+      const shootingCount = 3;
+      for (let i = 0; i < shootingCount; i++) {
+        const shooting = document.createElement("div");
+        shooting.className = "shooting-star";
+
+        const startX = Math.random() * 100;
+        const startY = Math.random() * 40;
+        const endX = startX + (Math.random() * 300 + 100);
+        const endY = startY + (Math.random() * 200 + 100);
+        const duration = Math.random() * 3 + 2;
+        const delay = Math.random() * 15;
+
+        shooting.style.left = startX + "vw";
+        shooting.style.top = startY + "vh";
+        shooting.style.setProperty("--start-x", startX + "vw");
+        shooting.style.setProperty("--start-y", startY + "vh");
+        shooting.style.setProperty("--end-x", endX + "vw");
+        shooting.style.setProperty("--end-y", endY + "vh");
+        shooting.style.setProperty("--shoot-duration", duration + "s");
+        shooting.style.setProperty("--shoot-delay", delay + "s");
+
+        starsContainer.appendChild(shooting);
+      }
+    })();
+  </script>
+</body>
+</html>

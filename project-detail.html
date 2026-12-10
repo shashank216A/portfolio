@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Project details — [Your Name] Portfolio" />
+  <meta name="author" content="[Your Name]" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <title>Project Details | [Your Name] Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="theme-dark" id="top">
+  <!-- Skip to content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Twinkle stars background (dark mode) -->
+  <div class="stars-bg" id="stars-bg"></div>
+  <!-- Light theme background (morphing gradient blobs) -->
+  <div class="light-bg" id="light-bg">
+    <div class="light-blob"></div>
+    <div class="light-blob"></div>
+    <div class="light-blob"></div>
+  </div>
+
+  <!-- Cursor follower -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-blur" id="cursor-blur"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" aria-label="Home">
+        <div class="logo-mark">
+          <i data-lucide="code-2"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">[Your</span>
+          <span class="brand-accent">Name]</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="skills.html" class="nav-link" target="_blank" rel="noopener noreferrer">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" target="_blank" rel="noopener noreferrer">Projects</a></li>
+        <li><a href="index.html#education" class="nav-link">Education</a></li>
+        <li><a href="index.html#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        <li><a href="login.html" class="nav-link btn btn-outline" target="_blank" rel="noopener noreferrer">Login</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <span class="toggle-text" id="toggle-text">Light</span>
+          <i data-lucide="sun" class="theme-icon sun-icon" style="display:none;"></i>
+          <i data-lucide="moon" class="theme-icon moon-icon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main-content">
+    <section class="project-detail-page" aria-labelledby="project-detail-heading">
+      <div class="container">
+        <!-- Back to projects -->
+        <div class="project-detail-nav reveal">
+          <a href="projects.html" class="back-link magnetic-btn">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Projects</span>
+          </a>
+        </div>
+
+        <!-- Project content injected by JS from URL parameter -->
+        <div id="project-detail-content">
+          <!-- Project details will be loaded here -->
+          <div class="project-detail-loading reveal">
+            <div class="loader-spinner" style="margin: 0 auto var(--space-4);"></div>
+            <p style="color: var(--color-text-secondary);">Loading project details...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <div class="logo-mark">
+            <i data-lucide="code-2"></i>
+          </div>
+          <div class="logo-text">
+            <span class="brand-name">[Your</span>
+            <span class="brand-accent">Name]</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Building clean, maintainable web experiences.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <h4 class="footer-group-title">Quick Links</h4>
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="skills.html" target="_blank" rel="noopener noreferrer">Skills</a></li>
+            <li><a href="projects.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-link-group">
+          <h4 class="footer-group-title">Connect</h4>
+          <ul class="footer-social">
+            <li><a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a></li>
+            <li><a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a></li>
+            <li><a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i></a></li>
+            <li><a href="#" aria-label="Email" target="_blank" rel="noopener noreferrer"><i data-lucide="mail"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; <span id="year">2026</span> [Your Name]. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scroll-progress.js"></script>
+  <script src="js/page-loader.js"></script>
+  <script src="js/magnetic-buttons.js"></script>
+  <script src="js/page-transitions.js"></script>
+  <script>
+    // Generate realistic twinkle stars + shooting stars
+    (function () {
+      const starsContainer = document.getElementById("stars-bg");
+      if (!starsContainer) return;
+
+      starsContainer.innerHTML = "";
+
+      const starCount = 120;
+      const depths = ["depth-1", "depth-2", "depth-3"];
+      const styles = ["slow", "fast"];
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star " + depths[Math.floor(Math.random() * depths.length)] + " " + styles[Math.floor(Math.random() * styles.length)];
+
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+
+        const depth = star.classList.contains("depth-1") ? 1 : star.classList.contains("depth-2") ? 2 : 3;
+        const size = Math.random() * (depth === 1 ? 2.5 : depth === 2 ? 1.8 : 1.2) + 0.5;
+        const opacity = Math.random() * 0.5 + (depth === 1 ? 0.4 : depth === 2 ? 0.3 : 0.2);
+        const glow = depth === 1 ? 8 : depth === 2 ? 5 : 3;
+        const duration = Math.random() * (depth === 1 ? 6 : depth === 2 ? 5 : 4) + 3;
+        const delay = Math.random() * 8;
+        const scale = Math.random() * 0.5 + 0.7;
+        const peakScale = scale + Math.random() * 0.3 + 0.1;
+
+        star.style.left = x + "%";
+        star.style.top = y + "%";
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.opacity = opacity;
+        star.style.setProperty("--duration", duration + "s");
+        star.style.setProperty("--delay", delay + "s");
+        star.style.setProperty("--opacity", opacity);
+        star.style.setProperty("--peak-opacity", Math.min(opacity + 0.4, 1));
+        star.style.setProperty("--scale", scale);
+        star.style.setProperty("--peak-scale", peakScale);
+        star.style.setProperty("--glow", glow + "px");
+
+        starsContainer.appendChild(star);
+      }
+
+      const shootingCount = 3;
+      for (let i = 0; i < shootingCount; i++) {
+        const shooting = document.createElement("div");
+        shooting.className = "shooting-star";
+
+        const startX = Math.random() * 100;
+        const startY = Math.random() * 40;
+        const endX = startX + (Math.random() * 300 + 100);
+        const endY = startY + (Math.random() * 200 + 100);
+        const duration = Math.random() * 3 + 2;
+        const delay = Math.random() * 15;
+
+        shooting.style.left = startX + "vw";
+        shooting.style.top = startY + "vh";
+        shooting.style.setProperty("--start-x", startX + "vw");
+        shooting.style.setProperty("--start-y", startY + "vh");
+        shooting.style.setProperty("--end-x", endX + "vw");
+        shooting.style.setProperty("--end-y", endY + "vh");
+        shooting.style.setProperty("--shoot-duration", duration + "s");
+        shooting.style.setProperty("--shoot-delay", delay + "s");
+
+        starsContainer.appendChild(shooting);
+      }
+    })();
+  </script>
+  <script src="js/github-api.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/project-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="MCA student and aspiring Full Stack Developer. Professional portfolio showcasing projects, skills, education, certifications, and contact information." />
+  <meta name="author" content="[Your Name]" />
+  <meta name="keywords" content="MCA, Full Stack Developer, Portfolio, Software Developer, MCA Student, Web Developer" />
+
+  <!-- Open Graph metadata -->
+  <meta property="og:title" content="[Your Name] | Full Stack Developer Portfolio" />
+  <meta property="og:description" content="MCA student and aspiring Full Stack Developer. Professional portfolio showcasing projects, skills, and experience." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://github.com/username/portfolio" />
+  <meta property="og:image" content="assets/images/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[Your Name] | Full Stack Developer Portfolio" />
+  <meta name="twitter:description" content="MCA student and aspiring Full Stack Developer." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <title>[Your Name] | Full Stack Developer Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="theme-dark" id="top">
+  <!-- Skip to content (accessibility) -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Twinkle stars background (dark mode) -->
+  <div class="stars-bg" id="stars-bg"></div>
+  <!-- Light theme background (morphing gradient blobs) -->
+  <div class="light-bg" id="light-bg">
+    <div class="light-blob"></div>
+    <div class="light-blob"></div>
+    <div class="light-blob"></div>
+  </div>
+
+  <!-- Cursor follower (premium touch) -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-blur" id="cursor-blur"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" aria-label="Home">
+        <div class="logo-mark">
+          <i data-lucide="code-2"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">[Your</span>
+          <span class="brand-accent">Name]</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="skills.html" class="nav-link" data-section="skills" target="_blank" rel="noopener noreferrer">Skills</a></li>
+        <li><a href="projects.html" class="nav-link" data-section="projects" target="_blank" rel="noopener noreferrer">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        <li><a href="login.html" class="nav-link btn btn-outline" target="_blank" rel="noopener noreferrer">Login</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <span class="toggle-text" id="toggle-text">Light</span>
+          <i data-lucide="sun" class="theme-icon sun-icon" style="display:none;"></i>
+          <i data-lucide="moon" class="theme-icon moon-icon"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="nav-links">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero section" aria-labelledby="hero-heading">
+      <div class="hero-bg"></div>
+      <div class="floating-orb floating-1" style="top: 10%; left: 10%; width: 400px; height: 400px; background: var(--gradient-primary);"></div>
+      <div class="floating-orb floating-2" style="bottom: 10%; right: 10%; width: 300px; height: 300px; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);"></div>
+      <div class="hero-container">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <i data-lucide="zap" class="badge-icon"></i>
+            <span>MCA Student &bull; Full Stack Developer</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">
+            <span class="hero-title-first">Hi, I'm</span><br />
+            <span class="hero-title-name">[Your Name]</span>
+          </h1>
+          <div class="hero-typing" id="hero-typing" aria-label="Animated role"></div>
+          <p class="hero-description">
+            I build scalable, user-centric web applications with clean architecture and
+            pixel-perfect interfaces. Currently pursuing MCA and specializing in full stack
+            development with modern JavaScript, Node.js, and database systems.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary magnetic-btn">View My Work</a>
+            <a href="assets/resume/resume.md" class="btn btn-outline" download>Download Resume</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number" data-target="3">0</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="5">0</span>
+              <span class="stat-label">Certifications</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="8+">0</span>
+              <span class="stat-label">Technologies</span>
+            </div>
+          </div>
+
+          <div class="hero-social">
+            <a href="#" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="github"></i>
+              <span class="visually-hidden">GitHub</span>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="linkedin"></i>
+              <span class="visually-hidden">LinkedIn</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="twitter"></i>
+              <span class="visually-hidden">Twitter</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="instagram"></i>
+              <span class="visually-hidden">Instagram</span>
+            </a>
+            <a href="#" class="social-link" aria-label="Email" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="mail"></i>
+              <span class="visually-hidden">Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="animation-delay: 200ms;">
+          <div class="profile-card">
+            <div class="profile-image-wrap">
+              <div class="profile-placeholder" aria-label="Profile image placeholder">
+                <i data-lucide="user" class="profile-icon"></i>
+              </div>
+              <div class="profile-glow"></div>
+            </div>
+            <div class="profile-badge">
+              <i data-lucide="award"></i>
+              <span>MCA Student</span>
+            </div>
+          </div>
+          <div class="code-snippet">
+            <div class="snippet-header">
+              <div class="snippet-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="snippet-lang">index.html</span>
+            </div>
+            <div class="snippet-body">
+              <div class="code-line"><span class="code-tag">&lt;</span><span class="code-attr">section</span> <span class="code-attr">id=</span><span class="code-str">"hero"</span><span class="code-tag">&gt;</span></div>
+              <div class="code-line"><span class="code-tag">&lt;</span><span class="code-attr">h1</span><span class="code-tag">&gt;</span>Full Stack<span class="code-tag">&lt;/</span><span class="code-attr">h1</span><span class="code-tag">&gt;</span></div>
+              <div class="code-line"><span class="code-tag">&lt;/</span><span class="code-attr">section</span><span class="code-tag">&gt;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="about-heading" class="section-title">About <span class="section-title-accent">Me</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">A look into my journey as a developer.</p>
+        </div>
+
+        <div class="about-wrapper">
+          <div class="about-text reveal">
+            <div class="about-lead">
+              <span class="quote-mark">“</span>
+              I'm a passionate MCA student focused on building meaningful digital products.
+              I enjoy solving complex problems with clean code and creating experiences that
+              users love.
+            </div>
+
+            <div class="about-details">
+              <div class="detail-card">
+                <h3 class="detail-title">Education</h3>
+                <p class="detail-text">Master of Computer Applications (MCA)<br /><span class="detail-sub">[University Name] • [Graduation Year]</span></p>
+              </div>
+              <div class="detail-card">
+                <h3 class="detail-title">Career Objective</h3>
+                <p class="detail-text">Seeking a Software Developer role to contribute to impactful products while growing as an engineer.</p>
+              </div>
+              <div class="detail-card">
+                <h3 class="detail-title">Development Interests</h3>
+                <p class="detail-text">Web applications, REST APIs, database design, performance optimization, and accessible UX.</p>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn btn-outline magnetic-btn">Get in Touch</a>
+          </div>
+
+          <div class="about-visual reveal" style="animation-delay: 300ms;">
+            <div class="skills-visual">
+              <div class="skill-bar">
+                <span class="skill-bar-label">JavaScript</span>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" data-width="85"></div>
+                </div>
+                <span class="skill-bar-value">85%</span>
+              </div>
+              <div class="skill-bar">
+                <span class="skill-bar-label">Node.js</span>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" data-width="70"></div>
+                </div>
+                <span class="skill-bar-value">70%</span>
+              </div>
+              <div class="skill-bar">
+                <span class="skill-bar-label">React</span>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" data-width="50"></div>
+                </div>
+                <span class="skill-bar-value">50%</span>
+              </div>
+              <div class="skill-bar">
+                <span class="skill-bar-label">MySQL</span>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" data-width="75"></div>
+                </div>
+                <span class="skill-bar-value">75%</span>
+              </div>
+              <div class="skill-bar">
+                <span class="skill-bar-label">Python</span>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" data-width="40"></div>
+                </div>
+                <span class="skill-bar-value">40%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coding Experience Timeline -->
+        <div class="experience-timeline reveal" style="margin-top: var(--space-14);">
+          <div class="section-header" style="text-align: left; max-width: none; margin: 0 0 var(--space-8) 0;">
+            <h2 class="section-title">Coding <span class="section-title-accent">Experience</span></h2>
+            <p class="section-subtitle" style="text-align: left;">My development journey and key milestones.</p>
+          </div>
+          <div class="timeline-line"></div>
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i data-lucide="code-2"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-date">2024 — Present</div>
+              <h3 class="timeline-title">Full Stack Development</h3>
+              <p class="timeline-institution">MCA Program • [University Name]</p>
+              <p class="timeline-description">Building full-stack web applications with Node.js, Express, React, and databases. Focus on clean architecture and accessible UX.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i data-lucide="award"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-date">2023 — 2024</div>
+              <h3 class="timeline-title">Frontend Development</h3>
+              <p class="timeline-institution">Self-Learning</p>
+              <p class="timeline-description">Mastered HTML5, CSS3, JavaScript (ES6+), and responsive design. Built interactive UI components and single-page applications.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i data-lucide="database"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-date">2023</div>
+              <h3 class="timeline-title">Database Systems</h3>
+              <p class="timeline-institution">MCA Coursework</p>
+              <p class="timeline-description">Learned MySQL, MongoDB, and PostgreSQL. Designed relational schemas and wrote optimized queries for application data.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i data-lucide="git-branch"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-date">2022 — Present</div>
+              <h3 class="timeline-title">Version Control</h3>
+              <p class="timeline-institution">Git & GitHub</p>
+              <p class="timeline-description">Proficient with Git for version control, branching strategies, and collaborative development on GitHub.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="skills-heading" class="section-title">Technical <span class="section-title-accent">Skills</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Tools and technologies I work with. Skill levels are honest and editable.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="code" class="category-icon"></i>
+              <h3 class="category-title">Programming</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">C++</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">Python</span>
+                <span class="skill-badge" data-level="beginner">Beginner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="layout" class="category-icon"></i>
+              <h3 class="category-title">Frontend</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">HTML5</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">CSS3</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">JavaScript (ES6+)</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">React</span>
+                <span class="skill-badge" data-level="learning">Learning</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="server" class="category-icon"></i>
+              <h3 class="category-title">Backend</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">Node.js</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">Express.js</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">REST APIs</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="database" class="category-icon"></i>
+              <h3 class="category-title">Database</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">MySQL</span>
+                <span class="skill-badge" data-level="intermediate">Intermediate</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">MongoDB</span>
+                <span class="skill-badge" data-level="beginner">Beginner</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">PostgreSQL</span>
+                <span class="skill-badge" data-level="beginner">Beginner</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-category reveal">
+            <div class="category-header">
+              <i data-lucide="tool" class="category-icon"></i>
+              <h3 class="category-title">Tools</h3>
+            </div>
+            <div class="skill-list">
+              <div class="skill-item reveal">
+                <span class="skill-name">Git</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">GitHub</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+              <div class="skill-item reveal">
+                <span class="skill-name">VS Code</span>
+                <span class="skill-badge" data-level="proficient">Proficient</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-note reveal">
+          <p><i data-lucide="info" class="note-icon"></i>
+            Skill levels (Beginner / Intermediate / Proficient / Learning) are intentionally honest and editable.
+            Update them in <code>index.html</code> under the Skills section as you grow.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="projects-heading" class="section-title">Featured <span class="section-title-accent">Projects</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">A selection of projects I've built. Edit data in <code>js/projects.js</code>.</p>
+        </div>
+
+        <div class="project-filters reveal">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="mobile">Mobile</button>
+          <button class="filter-btn" data-filter="database">Database</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Projects injected by js/projects.js -->
+        </div>
+
+        <div class="projects-empty" id="projects-empty" style="display:none;">
+          <div class="empty-state">
+            <i data-lucide="search"></i>
+            <p>No projects found matching that filter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="education-heading" class="section-title">Education</h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Academic background.</p>
+        </div>
+
+        <div class="education-timeline reveal">
+          <div class="timeline-line"></div>
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-date">[Graduation Year] — Present</div>
+              <h3 class="timeline-title">Master of Computer Applications (MCA)</h3>
+              <p class="timeline-institution">[University Name], [City]</p>
+              <p class="timeline-description">Postgraduate program focused on computer applications, software development,
+              and systems management. Relevant coursework includes data structures, algorithms, DBMS,
+              web technologies, and software engineering.</p>
+              <ul class="timeline-highlights">
+                <li><span class="highlight-dot"></span> CGPA: [Your CGPA]</li>
+                <li><span class="highlight-dot"></span> Data Structures, OOPS, DBMS, Web Development, Software Engineering</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker">
+              <i data-lucide="award"></i>
+            </div>
+            <div class="timeline-content">
+              <div class="timeline-date">[Start Year] — [End Year]</div>
+              <h3 class="timeline-title">Bachelor of Computer Applications (BCA)</h3>
+              <p class="timeline-institution">[University Name], [City]</p>
+              <p class="timeline-description">Undergraduate program covering fundamentals of computer applications,
+              programming, and information systems.</p>
+              <ul class="timeline-highlights">
+                <li><span class="highlight-dot"></span> CGPA: [Your CGPA]</li>
+                <li><span class="highlight-dot"></span> Programming in C, Java, HTML/CSS, JavaScript, Database Systems</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section certifications" aria-labelledby="certifications-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="certifications-heading" class="section-title">Certifications</h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Credentials I've earned.</p>
+        </div>
+
+        <div class="certifications-grid" id="certifications-grid">
+          <!-- Certifications injected by js/projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact" aria-labelledby="contact-heading">
+      <div class="contact-bg"></div>
+      <div class="floating-orb floating-3" style="top: 20%; right: 5%; width: 250px; height: 250px; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="contact-heading" class="section-title">Get In <span class="section-title-accent">Touch</span></h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Have a question or want to collaborate? Let's talk.</p>
+        </div>
+
+        <div class="contact-wrapper">
+          <div class="contact-info reveal">
+            <div class="info-item">
+              <div class="info-icon">
+                <i data-lucide="mail"></i>
+              </div>
+              <div>
+                <p class="info-label">Email</p>
+                <p class="info-value"><a href="mailto:[your-email@example.com]">[your-email@example.com]</a></p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <i data-lucide="phone"></i>
+              </div>
+              <div>
+                <p class="info-label">Phone</p>
+                <p class="info-value">[+91 XXXXXXXXXX]</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <i data-lucide="map-pin"></i>
+              </div>
+              <div>
+                <p class="info-label">Location</p>
+                <p class="info-value">[City, State, India]</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form reveal" novalidate aria-label="Contact form">
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name <span class="form-required">*</span></label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required aria-required="true" />
+              <span class="form-error" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address <span class="form-required">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required aria-required="true" />
+              <span class="form-error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" name="subject" class="form-input" placeholder="What is this about?" />
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message <span class="form-required">*</span></label>
+              <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="Tell me about your project..." required aria-required="true"></textarea>
+              <span class="form-error" id="message-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit-btn" id="form-submit-btn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading">Sending...</span>
+            </button>
+
+            <div class="form-message" id="form-message" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" aria-label="Footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="logo-mark">
+            <i data-lucide="code-2"></i>
+          </div>
+          <div class="logo-text">
+            <span class="brand-name">[Your</span>
+            <span class="brand-accent">Name]</span>
+          </div>
+        </a>
+        <p class="footer-tagline">Building clean, maintainable web experiences.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <h4 class="footer-group-title">Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="skills.html" target="_blank" rel="noopener noreferrer">Skills</a></li>
+            <li><a href="projects.html" target="_blank" rel="noopener noreferrer">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          <li><a href="login.html" target="_blank" rel="noopener noreferrer">Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-link-group">
+          <h4 class="footer-group-title">Connect</h4>
+          <ul class="footer-social">
+            <li><a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i data-lucide="github"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a></li>
+            <li><a href="#" aria-label="Twitter" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a></li>
+            <li><a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i></a></li>
+            <li><a href="#" aria-label="Email" target="_blank" rel="noopener noreferrer"><i data-lucide="mail"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; <span id="year">2026</span> [Your Name]. All rights reserved.
+        </p>
+        <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top">
+          <i data-lucide="arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/github-api.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scroll-progress.js"></script>
+  <script src="js/page-loader.js"></script>
+  <script src="js/magnetic-buttons.js"></script>
+  <script src="js/page-transitions.js"></script>
+  <script>
+    // Generate realistic twinkle stars + shooting stars
+    (function () {
+      const starsContainer = document.getElementById("stars-bg");
+      if (!starsContainer) return;
+
+      // Clear any existing stars
+      starsContainer.innerHTML = "";
+
+      // ---------- Twinkle stars ----------
+      const starCount = 120;
+      const depths = ["depth-1", "depth-2", "depth-3"];
+      const styles = ["slow", "fast"];
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.className = "star " + depths[Math.floor(Math.random() * depths.length)] + " " + styles[Math.floor(Math.random() * styles.length)];
+
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+
+        // Depth affects size, speed, opacity
+        const depth = star.classList.contains("depth-1") ? 1 : star.classList.contains("depth-2") ? 2 : 3;
+        const size = Math.random() * (depth === 1 ? 2.5 : depth === 2 ? 1.8 : 1.2) + 0.5;
+        const opacity = Math.random() * 0.5 + (depth === 1 ? 0.4 : depth === 2 ? 0.3 : 0.2);
+        const glow = depth === 1 ? 8 : depth === 2 ? 5 : 3;
+        const duration = Math.random() * (depth === 1 ? 6 : depth === 2 ? 5 : 4) + 3;
+        const delay = Math.random() * 8;
+        const scale = Math.random() * 0.5 + 0.7;
+        const peakScale = scale + Math.random() * 0.3 + 0.1;
+
+        star.style.left = x + "%";
+        star.style.top = y + "%";
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.opacity = opacity;
+        star.style.setProperty("--duration", duration + "s");
+        star.style.setProperty("--delay", delay + "s");
+        star.style.setProperty("--opacity", opacity);
+        star.style.setProperty("--peak-opacity", Math.min(opacity + 0.4, 1));
+        star.style.setProperty("--scale", scale);
+        star.style.setProperty("--peak-scale", peakScale);
+        star.style.setProperty("--glow", glow + "px");
+
+        starsContainer.appendChild(star);
+      }
+
+      // ---------- Shooting stars ----------
+      const shootingCount = 3;
+      for (let i = 0; i < shootingCount; i++) {
+        const shooting = document.createElement("div");
+        shooting.className = "shooting-star";
+
+        const startX = Math.random() * 100;
+        const startY = Math.random() * 40;
+        const endX = startX + (Math.random() * 300 + 100);
+        const endY = startY + (Math.random() * 200 + 100);
+        const duration = Math.random() * 3 + 2;
+        const delay = Math.random() * 15;
+
+        shooting.style.left = startX + "vw";
+        shooting.style.top = startY + "vh";
+        shooting.style.setProperty("--start-x", startX + "vw");
+        shooting.style.setProperty("--start-y", startY + "vh");
+        shooting.style.setProperty("--end-x", endX + "vw");
+        shooting.style.setProperty("--end-y", endY + "vh");
+        shooting.style.setProperty("--shoot-duration", duration + "s");
+        shooting.style.setProperty("--shoot-delay", delay + "s");
+
+        starsContainer.appendChild(shooting);
+      }
+    })();
+  </script>
+</body>
+</html>
