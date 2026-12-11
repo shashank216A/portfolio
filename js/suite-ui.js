@@ -510,15 +510,15 @@
             upd();
           } else if (tab === "quiz") {
             dtBody.innerHTML = `
-              <p style="font-weight:600;margin-bottom:0.5rem;">1. Which degree is Shashank pursuing?</p>
+              <p style="font-weight:600;margin-bottom:0.5rem;">1. Where did Shashank complete his BCA?</p>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.9rem;">
-                <button type="button" class="preset-chip" data-q="1" data-ok="true">MCA</button>
-                <button type="button" class="preset-chip" data-q="1">MBA</button>
+                <button type="button" class="preset-chip" data-q="1" data-ok="true">Graphic Era Hill University</button>
+                <button type="button" class="preset-chip" data-q="1">Delhi University</button>
               </div>
-              <p style="font-weight:600;margin-bottom:0.5rem;">2. Which runtime does this portfolio use for REST APIs?</p>
+              <p style="font-weight:600;margin-bottom:0.5rem;">2. Which ML libraries did Shashank use for AI projects?</p>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.9rem;">
-                <button type="button" class="preset-chip" data-q="2">PHP</button>
-                <button type="button" class="preset-chip" data-q="2" data-ok="true">Node.js</button>
+                <button type="button" class="preset-chip" data-q="2">Ruby on Rails</button>
+                <button type="button" class="preset-chip" data-q="2" data-ok="true">TensorFlow &amp; scikit-learn</button>
               </div>
               <p style="font-weight:600;margin-bottom:0.5rem;">3. What is Shashank's GitHub handle?</p>
               <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">

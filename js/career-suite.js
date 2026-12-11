@@ -21,7 +21,7 @@
       lead.dataset.tldrReady = "true";
       const fullText = lead.innerHTML;
       const shortText =
-        '<span class="quote-mark">“</span>MCA student &amp; Full Stack Developer building responsive web apps with JavaScript, Node.js, and SQL/NoSQL databases.';
+        '<span class="quote-mark">“</span>BCA Graduate from Graphic Era Hill University (CGPA: 7.50) building Web, C++, and Python AI/ML applications.';
 
       const toggleWrap = document.createElement("div");
       toggleWrap.style.marginBottom = "var(--space-3)";
@@ -49,24 +49,24 @@
       <!-- Career Roadmap (#68) -->
       <div class="roadmap-bar">
         <div class="roadmap-step">
-          <div class="roadmap-step-tag">Step 1 &bull; Completed</div>
-          <h4 style="margin:0.35rem 0;">BCA Foundation</h4>
-          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Programming in C, Java, DBMS &amp; Web Basics</p>
+          <div class="roadmap-step-tag">2023 &bull; Started</div>
+          <h4 style="margin:0.35rem 0;">BCA at GEHU</h4>
+          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Core programming in C, C++, Java, Python &amp; DBMS</p>
+        </div>
+        <div class="roadmap-step">
+          <div class="roadmap-step-tag">2024–2025 &bull; Built</div>
+          <h4 style="margin:0.35rem 0;">Web, C++ &amp; AI/ML</h4>
+          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Weather App, C++ Ticket Booking &amp; TensorFlow/scikit-learn models</p>
         </div>
         <div class="roadmap-step current">
-          <div class="roadmap-step-tag">Step 2 &bull; Current</div>
-          <h4 style="margin:0.35rem 0;">MCA Specialization</h4>
-          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Full Stack JS, Node.js, Algorithms &amp; System Design</p>
+          <div class="roadmap-step-tag">May 2026 &bull; Graduated</div>
+          <h4 style="margin:0.35rem 0;">BCA (CGPA 7.50)</h4>
+          <p style="font-size:0.84rem;color:var(--color-text-secondary);">DSA Peer Mentor, Code Reviewer &amp; Graphic Era Hill University</p>
         </div>
         <div class="roadmap-step">
-          <div class="roadmap-step-tag">Step 3 &bull; Next Goal</div>
-          <h4 style="margin:0.35rem 0;">Software Internship</h4>
-          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Shipping production features with an engineering team</p>
-        </div>
-        <div class="roadmap-step">
-          <div class="roadmap-step-tag">Step 4 &bull; Target</div>
-          <h4 style="margin:0.35rem 0;">Full Stack Engineer</h4>
-          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Building scalable web products end-to-end</p>
+          <div class="roadmap-step-tag">Next &bull; Target</div>
+          <h4 style="margin:0.35rem 0;">Software Engineer</h4>
+          <p style="font-size:0.84rem;color:var(--color-text-secondary);">Shipping production web &amp; AI-powered software</p>
         </div>
       </div>
 
@@ -92,8 +92,8 @@
             <a href="https://github.com/shashank216A" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.4rem 0.9rem;font-size:0.82rem;">
               <i data-lucide="github"></i><span>GitHub (@shashank216A)</span>
             </a>
-            <span class="gh-stat-pill"><i data-lucide="book-open"></i> MCA Coursework: DSA &amp; DBMS</span>
-            <span class="gh-stat-pill"><i data-lucide="trophy"></i> Academic &amp; Lab Projects</span>
+            <span class="gh-stat-pill"><i data-lucide="book-open"></i> GEHU BCA (CGPA 7.50)</span>
+            <span class="gh-stat-pill"><i data-lucide="trophy"></i> University Coding Club</span>
           </div>
         </div>
       </div>
@@ -178,12 +178,12 @@
     if (!container || document.getElementById("skills-advanced-suite")) return;
 
     const matrixData = {
-      "JavaScript": ["StoreFront – E-Commerce", "SpendWise – Expense Tracker", "DevPortfolio", "Weatherly"],
-      "Node.js": ["TaskFlow – Task Manager", "StoreFront – E-Commerce", "Libra – Library API"],
-      "React": ["TaskFlow – Task Manager"],
-      "Python": ["SpendWise – Expense Tracker"],
-      "MySQL / SQL": ["Libra – Library API", "SpendWise – Expense Tracker"],
-      "HTML5 & CSS3": ["DevPortfolio", "StoreFront – E-Commerce", "Weatherly"],
+      "Python & AI/ML": ["AI-Based Marine Debris Detection", "AI-Powered Phishing Email Detection"],
+      "JavaScript & Web": ["Weather Forecast Application", "DevPortfolio"],
+      "C / C++ & DSA": ["Online Ticket Booking System (Linked Lists & File I/O)"],
+      "MySQL & DBMS": ["Student Developer Academic Apps", "Core Coursework Systems"],
+      "HTML5 & CSS3": ["Weather Forecast Application", "DevPortfolio"],
+      "Java": ["Academic OOP & Programming Assignments"],
     };
 
     const suite = document.createElement("div");
@@ -221,12 +221,12 @@
           <div id="matrix-project-output" style="font-size:0.88rem;color:var(--color-text-secondary);min-height:48px;"></div>
 
           <div style="margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--color-border);">
-            <h4 style="font-size:0.88rem;margin-bottom:0.6rem;color:var(--color-text);">Currently Learning</h4>
+            <h4 style="font-size:0.88rem;margin-bottom:0.6rem;color:var(--color-text);">Core Focus Areas</h4>
             <div style="font-size:0.82rem;color:var(--color-text-secondary);display:flex;flex-direction:column;gap:0.45rem;">
-              <div>React &amp; Component Architecture <span style="float:right;color:var(--color-accent);">55%</span></div>
-              <div style="height:6px;background:var(--color-bg);border-radius:999px;overflow:hidden;"><div style="width:55%;height:100%;background:var(--gradient-primary);"></div></div>
-              <div>System Design &amp; PostgreSQL Indexing <span style="float:right;color:var(--color-accent);">45%</span></div>
-              <div style="height:6px;background:var(--color-bg);border-radius:999px;overflow:hidden;"><div style="width:45%;height:100%;background:var(--gradient-primary);"></div></div>
+              <div>Generative AI &amp; Applied ML <span style="float:right;color:var(--color-accent);">75%</span></div>
+              <div style="height:6px;background:var(--color-bg);border-radius:999px;overflow:hidden;"><div style="width:75%;height:100%;background:var(--gradient-primary);"></div></div>
+              <div>Data Structures, Algorithms &amp; REST APIs <span style="float:right;color:var(--color-accent);">80%</span></div>
+              <div style="height:6px;background:var(--color-bg);border-radius:999px;overflow:hidden;"><div style="width:80%;height:100%;background:var(--gradient-primary);"></div></div>
             </div>
           </div>
         </div>
@@ -240,7 +240,7 @@
       const list = matrixData[tech] || [];
       output.innerHTML = `<strong>Projects using ${escapeHtml(tech)}:</strong><ul style="margin-top:0.35rem;padding-left:1.1rem;list-style:disc;">${list.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`;
     }
-    showMatrix("JavaScript");
+    showMatrix("Python & AI/ML");
 
     suite.querySelectorAll("[data-matrix-tech]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -326,18 +326,18 @@
           <div class="cards-grid-3">
             <article class="feature-card">
               <div class="feature-card-icon"><i data-lucide="layout"></i></div>
-              <h3>Responsive Frontend UI</h3>
-              <p style="font-size:0.9rem;color:var(--color-text-secondary);margin-top:0.5rem;">Clean, fast, accessible interfaces using HTML5, modern CSS3, and modular JavaScript.</p>
+              <h3>Responsive Web Apps</h3>
+              <p style="font-size:0.9rem;color:var(--color-text-secondary);margin-top:0.5rem;">Clean, responsive interfaces built with HTML5, CSS, JavaScript, and live REST APIs.</p>
             </article>
             <article class="feature-card">
-              <div class="feature-card-icon"><i data-lucide="server"></i></div>
-              <h3>REST APIs &amp; Backends</h3>
-              <p style="font-size:0.9rem;color:var(--color-text-secondary);margin-top:0.5rem;">Structured Node.js &amp; Express endpoints with validation, auth flows, and clean error handling.</p>
+              <div class="feature-card-icon"><i data-lucide="cpu"></i></div>
+              <h3>Python &amp; AI / ML Systems</h3>
+              <p style="font-size:0.9rem;color:var(--color-text-secondary);margin-top:0.5rem;">Image classification and ML pipelines using Python, TensorFlow/Keras, scikit-learn, and OpenCV.</p>
             </article>
             <article class="feature-card">
               <div class="feature-card-icon"><i data-lucide="database"></i></div>
-              <h3>Database Modeling</h3>
-              <p style="font-size:0.9rem;color:var(--color-text-secondary);margin-top:0.5rem;">Normalized schemas and queries across MySQL, PostgreSQL, and MongoDB.</p>
+              <h3>C++ Systems &amp; MySQL</h3>
+              <p style="font-size:0.9rem;color:var(--color-text-secondary);margin-top:0.5rem;">Data-structure driven C++ applications (linked lists, file handling) and relational MySQL schemas.</p>
             </article>
           </div>
 
@@ -423,19 +423,19 @@
           <div class="faq-list">
             <div class="faq-item open">
               <button type="button" class="faq-q"><span>What roles are you looking for?</span><i data-lucide="chevron-down"></i></button>
-              <div class="faq-a">Software Developer, Full Stack Developer, Frontend/Backend Developer, and MCA Internship opportunities.</div>
+              <div class="faq-a">Software Developer, Web Developer, Python / AI-ML Engineer, and Entry-Level Engineering / Internship roles.</div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q"><span>What is your primary tech stack?</span><i data-lucide="chevron-down"></i></button>
-              <div class="faq-a">JavaScript (ES6+), HTML5, CSS3, Node.js, Express.js, REST APIs, MySQL, MongoDB, PostgreSQL, and React (actively growing).</div>
+              <div class="faq-a">HTML5, CSS, JavaScript, C, C++, Python, Java, MySQL, TensorFlow/Keras, scikit-learn, OpenCV, REST APIs, and Git/GitHub.</div>
             </div>
             <div class="faq-item">
-              <button type="button" class="faq-q"><span>Are you open to remote or relocation?</span><i data-lucide="chevron-down"></i></button>
-              <div class="faq-a">Yes — open to remote, hybrid, and on-site engineering roles across India.</div>
+              <button type="button" class="faq-q"><span>What is your education background?</span><i data-lucide="chevron-down"></i></button>
+              <div class="faq-a">Bachelor of Computer Applications (BCA) from Graphic Era Hill University (Aug 2023 – May 2026) with 7.50 CGPA.</div>
             </div>
             <div class="faq-item">
               <button type="button" class="faq-q"><span>How can we reach you fastest?</span><i data-lucide="chevron-down"></i></button>
-              <div class="faq-a">Email directly at shashankbisht764764@gmail.com or use the contact form right below.</div>
+              <div class="faq-a">Email code.Shashankbisht764764@gmail.com, call +91 9528080409, or use the contact form below.</div>
             </div>
           </div>
         </div>

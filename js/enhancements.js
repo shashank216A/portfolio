@@ -20,7 +20,7 @@
   ];
 
   const PORTFOLIO_URL = "https://shashank216A.github.io/portfolio/";
-  const EMAIL_ADDRESS = "shashankbisht764764@gmail.com";
+  const EMAIL_ADDRESS = "code.Shashankbisht764764@gmail.com";
 
   // ---------- 1. Toast Notifications ----------
   let toastContainer = null;
@@ -169,46 +169,44 @@
         <div class="resume-sheet">
           <div class="resume-sheet-header">
             <h2>Shashank Bisht</h2>
-            <p class="resume-sheet-role">MCA Student &bull; Full Stack Developer</p>
+            <p class="resume-sheet-role">BCA Graduate &bull; Graphic Era Hill University (CGPA: 7.50)</p>
             <p class="resume-sheet-contact">
-              ${EMAIL_ADDRESS} &bull; github.com/shashank216A &bull; shashank216A.github.io/portfolio
+              ${EMAIL_ADDRESS} &bull; +91 9528080409 &bull; Haldwani, Uttarakhand &bull; github.com/shashank216A
             </p>
-          </div>
-
-          <div class="resume-section">
-            <h3>Profile</h3>
-            <p>
-              Passionate MCA student focused on building scalable, user-centric web applications with clean
-              architecture and accessible interfaces. Skilled in modern JavaScript, Node.js, REST APIs, and
-              relational/NoSQL databases.
-            </p>
-          </div>
-
-          <div class="resume-section">
-            <h3>Technical Skills</h3>
-            <ul>
-              <li><strong>Languages:</strong> JavaScript (ES6+), C++, Python</li>
-              <li><strong>Frontend:</strong> HTML5, CSS3, Responsive Design, React (learning)</li>
-              <li><strong>Backend:</strong> Node.js, Express.js, REST APIs</li>
-              <li><strong>Databases &amp; Tools:</strong> MySQL, MongoDB, PostgreSQL, Git, GitHub, VS Code</li>
-            </ul>
           </div>
 
           <div class="resume-section">
             <h3>Education</h3>
             <ul>
-              <li><strong>Master of Computer Applications (MCA)</strong> — Coursework in Data Structures, Algorithms, DBMS, Web Technologies, Software Engineering</li>
-              <li><strong>Bachelor of Computer Applications (BCA)</strong> — Fundamentals of Programming (C, Java), Web Development, and Database Systems</li>
+              <li><strong>Bachelor of Computer Applications (BCA)</strong> — Graphic Era Hill University (Aug 2023 – May 2026) &bull; CGPA: 7.50</li>
             </ul>
           </div>
 
           <div class="resume-section">
-            <h3>Certifications</h3>
+            <h3>Technical Skills</h3>
             <ul>
-              <li>Responsive Web Design — freeCodeCamp (2024)</li>
-              <li>JavaScript Algorithms and Data Structures — freeCodeCamp (2024)</li>
-              <li>Introduction to Node.js — LinkedIn Learning (2025)</li>
-              <li>SQL for Data Science — Coursera (2025)</li>
+              <li><strong>Languages:</strong> HTML5, CSS, JavaScript, C, C++, Python, Java</li>
+              <li><strong>Database &amp; AI/ML:</strong> MySQL, TensorFlow/Keras, scikit-learn, OpenCV, Generative AI</li>
+              <li><strong>Core Competencies:</strong> Data Structures &amp; Algorithms, OOP, Operating Systems, DBMS, Computer Network, REST APIs</li>
+              <li><strong>Tools:</strong> Git, GitHub, VS Code, Excel, PowerPoint</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h3>Projects</h3>
+            <ul>
+              <li><strong>Weather Forecast Application:</strong> Responsive web app built with HTML, CSS, JavaScript &amp; Weather API.</li>
+              <li><strong>Online Ticket Booking System:</strong> C++ system using linked lists &amp; file handling for reservations and passenger records.</li>
+              <li><strong>AI-Based Marine Debris Detection:</strong> CNN image classification model using Python &amp; TensorFlow/Keras.</li>
+              <li><strong>AI-Powered Phishing Email Detection Alert System:</strong> ML phishing classifier using Python &amp; scikit-learn with automated alerts.</li>
+            </ul>
+          </div>
+
+          <div class="resume-section">
+            <h3>Leadership &amp; Achievements</h3>
+            <ul>
+              <li>Student Developer &amp; DSA Peer Mentor at Graphic Era Hill University (2023–2026)</li>
+              <li>College Coding Contest (University Coding Club), Group Discussions, Mock Interviews &amp; Technical Workshops</li>
             </ul>
           </div>
         </div>

@@ -308,7 +308,7 @@
     const typingEl = document.getElementById("hero-typing");
     if (!typingEl) return;
 
-    const roles = ["Software Developer", "Web Developer", "MCA Student"];
+    const roles = ["Software Developer", "Web & AI/ML Developer", "BCA Graduate"];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -407,8 +407,10 @@
         "VERSION:3.0",
         "N:Bisht;Shashank;;;",
         "FN:Shashank Bisht",
-        "TITLE:MCA Student & Full Stack Developer",
-        `EMAIL;TYPE=INTERNET:${RECIPIENT_EMAIL}`,
+        "TITLE:BCA Graduate & Software Developer (GEHU)",
+        "TEL;TYPE=CELL:+919528080409",
+        "EMAIL;TYPE=INTERNET:code.Shashankbisht764764@gmail.com",
+        "ADR;TYPE=HOME:;;Haldwani;Uttarakhand;;India",
         `URL:${PORTFOLIO_URL}`,
         "END:VCARD",
       ].join("\n");
@@ -527,10 +529,10 @@
 
     const responses = {
       help: "Commands: whoami, skills, projects, contact, resume, theme [indigo|rose|emerald|cyan|amber], open [projects|skills|contact], matrix, hire, game, clear",
-      whoami: "Shashank Bisht — MCA Student & Full Stack Developer.",
-      skills: "JS (ES6+), HTML5, CSS3, Node.js, Express, React, MySQL, MongoDB, Git.",
-      projects: "TaskFlow, StoreFront, SpendWise, Libra API, Weatherly + live GitHub repos.",
-      contact: `Email: ${RECIPIENT_EMAIL} | GitHub: github.com/shashank216A`,
+      whoami: "Shashank Bisht — BCA Graduate (Graphic Era Hill University, CGPA 7.50) • Haldwani, Uttarakhand.",
+      skills: "HTML5, CSS, JS, C, C++, Python, Java, MySQL, TensorFlow/Keras, scikit-learn, OpenCV, Git.",
+      projects: "Weather Forecast App, Online Ticket Booking (C++), AI Marine Debris Detection, AI Phishing Detection.",
+      contact: `Email: code.Shashankbisht764764@gmail.com | Phone: +91 9528080409 | GitHub: github.com/shashank216A`,
     };
 
     function appendLine(cmd, replyText) {

@@ -44,11 +44,11 @@
     // Role Switcher Filter (#117)
     const taglines = {
       fullstack:
-        "I build scalable, user-centric web applications with clean architecture and pixel-perfect interfaces. Pursuing MCA and specializing in full stack JavaScript, Node.js, and database systems.",
+        "BCA graduate from Graphic Era Hill University (CGPA: 7.50) building responsive web apps, C++ systems, and Python AI/ML solutions.",
       frontend:
-        "I craft fast, responsive, accessible web interfaces using HTML5, modern CSS3, vanilla JavaScript (ES6+), and React with attention to micro-interactions and UX.",
+        "I build clean, responsive, accessible web interfaces using HTML5, CSS3, JavaScript, and modern REST APIs.",
       backend:
-        "I design clean RESTful APIs, authentication workflows, and normalized database schemas using Node.js, Express, Python, MySQL, PostgreSQL, and MongoDB.",
+        "I build C++ data-structure systems, MySQL database workflows, and Python machine learning pipelines (TensorFlow, scikit-learn, OpenCV).",
     };
 
     const descEl = heroContent.querySelector(".hero-description");
@@ -125,12 +125,12 @@
       strip.style.cssText = "margin-bottom:var(--space-5);display:flex;flex-direction:column;gap:0.6rem;";
       strip.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;">
-          <span class="tech-chip">JavaScript (ES6+)</span>
-          <span class="tech-chip">Node.js</span>
-          <span class="tech-chip">MySQL</span>
-          <span class="tech-chip">Git &amp; GitHub</span>
+          <span class="tech-chip">Python &amp; AI/ML</span>
+          <span class="tech-chip">C / C++</span>
+          <span class="tech-chip">HTML5 / CSS / JS</span>
+          <span class="tech-chip">MySQL &amp; Java</span>
           <span class="meta-pill"><i data-lucide="calendar"></i> Coding ${yrs}y ${remM}m</span>
-          <span class="meta-pill" title="Open to remote, hybrid, and on-site roles in India"><i data-lucide="map-pin"></i> India &bull; Open to Relocation</span>
+          <span class="meta-pill" title="Haldwani, Uttarakhand • Open to relocation"><i data-lucide="map-pin"></i> Haldwani, Uttarakhand</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
           <button type="button" class="preset-chip" id="copy-bio-btn">Copy Short Bio</button>
@@ -141,7 +141,7 @@
 
       strip.querySelector("#copy-bio-btn").addEventListener("click", async () => {
         const bio =
-          "Shashank Bisht is an MCA student and Full Stack Developer specializing in JavaScript (ES6+), Node.js, REST APIs, and SQL/NoSQL databases. Portfolio: https://shashank216A.github.io/portfolio/";
+          "Shashank Bisht is a BCA graduate from Graphic Era Hill University (CGPA: 7.50) skilled in HTML5, CSS, JavaScript, C, C++, Python, Java, MySQL, and AI/ML (TensorFlow/Keras, scikit-learn, OpenCV). Portfolio: https://shashank216A.github.io/portfolio/";
         await navigator.clipboard.writeText(bio).catch(() => {});
         window.PortfolioToast?.show("Short bio copied for recruiters!", "success");
       });
@@ -274,9 +274,10 @@
       dd.className = "nav-mega-dropdown";
       dd.innerHTML = `
         <div style="font-size:0.72rem;font-weight:700;color:var(--color-text-muted);text-transform:uppercase;margin-bottom:0.35rem;">Quick Jump</div>
-        <a href="project-detail.html?id=task-manager" class="mega-item">TaskFlow – Task Manager</a>
-        <a href="project-detail.html?id=ecommerce" class="mega-item">StoreFront – E-Commerce</a>
-        <a href="project-detail.html?id=portfolio-v1" class="mega-item">DevPortfolio (v1)</a>
+        <a href="project-detail.html?id=weather-forecast" class="mega-item">Weather Forecast Application</a>
+        <a href="project-detail.html?id=online-ticket-booking" class="mega-item">Online Ticket Booking System (C++)</a>
+        <a href="project-detail.html?id=marine-debris-ai" class="mega-item">AI Marine Debris Detection</a>
+        <a href="project-detail.html?id=phishing-detection-ai" class="mega-item">AI Phishing Email Detection</a>
         <a href="projects.html" class="mega-item" style="color:var(--color-accent);font-weight:600;">View All Projects &rarr;</a>
       `;
       projNav.parentElement.appendChild(dd);

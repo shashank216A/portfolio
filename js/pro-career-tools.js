@@ -244,7 +244,7 @@
   }
 
   function openRecruiterMatcherModal() {
-    const mySkills = ["JavaScript", "HTML5", "CSS3", "Node.js", "Express", "React", "Python", "MySQL", "MongoDB", "PostgreSQL", "Git", "GitHub", "REST API"];
+    const mySkills = ["HTML5", "CSS", "JavaScript", "C", "C++", "Python", "Java", "MySQL", "TensorFlow", "Keras", "scikit-learn", "OpenCV", "Git", "GitHub", "REST API", "DSA", "OOP", "DBMS"];
     const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
 
     let bd = document.getElementById("jd-matcher-bd");
