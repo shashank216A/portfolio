@@ -80,7 +80,7 @@
   }
 
   if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
+    contactForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       clearFieldErrors();
       hideFormMessage();
@@ -91,27 +91,68 @@
         Object.entries(errors).forEach(([field, message]) => {
           showFieldError(field, message);
         });
-        // Focus first invalid field
         const firstInvalid = Object.keys(errors)[0];
         const el = document.getElementById(firstInvalid);
         if (el) el.focus();
         return;
       }
 
-      // NOTE: Contact form is frontend-only demo. No backend is configured.
-      // To receive real submissions, set up Formspree, Netlify Forms,
-      // or your own API (see README.md → Deployment).
+      const recipientEmail = "shashankbisht764764@gmail.com";
+      const senderName = this.elements["name"].value.trim();
+      const senderEmail = this.elements["email"].value.trim();
+      const subject = (this.elements["subject"] && this.elements["subject"].value.trim()) || "New Portfolio Message";
+      const messageText = this.elements["message"].value.trim();
+
       setSubmitting(true);
 
-      // Simulate network delay to demonstrate the loading state
-      setTimeout(() => {
-        setSubmitting(false);
+      try {
+        const endpoint =
+          this.getAttribute("action") ||
+          `https://formsubmit.co/ajax/${recipientEmail}`;
+
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: senderName,
+            email: senderEmail,
+            subject: subject,
+            message: messageText,
+            _subject: `Portfolio Contact: ${subject}`,
+            _replyto: senderEmail,
+            _template: "table",
+          }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Could not send via form service.");
+        }
+
         showFormMessage(
-          "Thanks for your message! This is a frontend-only demo — no email was actually sent. Connect a backend to receive submissions.",
+          "Message sent to Shashank Bisht (shashankbisht764764@gmail.com). Thank you for reaching out!",
           "success"
         );
         contactForm.reset();
-      }, 1200);
+      } catch (err) {
+        const mailtoUrl =
+          `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(`From: ${senderName} (${senderEmail})\n\n${messageText}`)}`;
+
+        if (formMessage) {
+          formMessage.innerHTML =
+            `Could not send automatically right now. ` +
+            `<a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;font-weight:600;">Click here to send via your email app</a>.`;
+          formMessage.className = "form-message error";
+          formMessage.setAttribute("aria-hidden", "false");
+        }
+      } finally {
+        setSubmitting(false);
+      }
     });
 
     // Clear errors on input
@@ -190,11 +231,32 @@
     }
   }
 
+  // ---------- Copy email button ----------
+  function initCopyEmail() {
+    const copyBtn = document.getElementById("copy-email-btn");
+    if (!copyBtn) return;
+
+    copyBtn.addEventListener("click", async function () {
+      const email = this.getAttribute("data-email") || "shashankbisht764764@gmail.com";
+      const label = this.querySelector("span");
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = "Copied!";
+        setTimeout(() => {
+          if (label) label.textContent = "Copy";
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+
   // ---------- Init ----------
   function init() {
     initIcons();
     initTyping();
     initScrollReveal();
+    initCopyEmail();
   }
 
   if (document.readyState === "loading") {

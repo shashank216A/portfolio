@@ -1,9 +1,9 @@
-# [Your Name] — Resume
+# Shashank Bisht — Resume
 
 **MCA Student | Aspiring Full Stack Developer**
 
-[City, State, India] · [your-email@example.com] · [+91 XXXXXXXXXX]  
-[GitHub](https://github.com/username) · [LinkedIn](https://linkedin.com/in/username)
+shashankbisht764764@gmail.com  
+[GitHub](https://github.com/shashank216A) · [Portfolio](https://shashank216A.github.io/portfolio/)
 
 ## Profile
 

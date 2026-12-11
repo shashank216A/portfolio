@@ -202,15 +202,16 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const counter = entry.target;
-          const target = parseFloat(counter.getAttribute("data-target"));
+          const rawTarget = counter.getAttribute("data-target") || "0";
+          const suffix = rawTarget.replace(/[0-9.]/g, "");
+          const target = parseFloat(rawTarget);
           let current = 0;
           const increment = target / 60;
           const timer = setInterval(() => {
             current += increment;
             if (current >= target) {
-              counter.textContent = Number.isInteger(target)
-                ? target.toString()
-                : target.toFixed(1);
+              counter.textContent =
+                (Number.isInteger(target) ? target.toString() : target.toFixed(1)) + suffix;
               clearInterval(timer);
             } else {
               counter.textContent = Math.floor(current).toString();
@@ -265,9 +266,11 @@
             link.textContent = "Logout";
             link.removeAttribute("target");
             link.removeAttribute("rel");
-            link.classList.remove("btn", "btn-outline");
             link.classList.add("btn", "btn-outline");
-            link.addEventListener("click", handleLogoutClick, { once: false });
+            if (!link.dataset.logoutBound) {
+              link.addEventListener("click", handleLogoutClick);
+              link.dataset.logoutBound = "true";
+            }
 
             // Show user's name next to the Logout link
             if (userName) {
@@ -277,15 +280,16 @@
               nameSpan.style.fontWeight = "600";
               nameSpan.style.fontFamily = "var(--font-display)";
               nameSpan.style.color = "var(--color-text)";
-              nameSpan.textContent = "Hi, " + escapeHtml(userName);
+              nameSpan.textContent = "Hi, " + userName;
               link.parentElement.insertBefore(nameSpan, link);
             }
           } else {
             link.textContent = "Login";
-            link.setAttribute("target", "_blank");
-            link.setAttribute("rel", "noopener noreferrer");
+            link.removeAttribute("target");
+            link.removeAttribute("rel");
             link.classList.add("btn", "btn-outline");
             link.removeEventListener("click", handleLogoutClick);
+            delete link.dataset.logoutBound;
           }
         }
       });

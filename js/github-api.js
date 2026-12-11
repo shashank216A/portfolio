@@ -8,7 +8,7 @@
 (function () {
   // ---------- Configuration ----------
   // Replace with your GitHub username. No API key needed for public repos.
-  const GITHUB_USERNAME = "your-github-username";
+  const GITHUB_USERNAME = "shashank216A";
   const GITHUB_API_BASE = "https://api.github.com";
 
   // ---------- State ----------
@@ -76,7 +76,7 @@
 
     // Determine category from language or name
     let category = "web";
-    const lowerName = (repo.name + " " + repo.description).toLowerCase();
+    const lowerName = (repo.name + " " + (repo.description || "")).toLowerCase();
     if (lowerName.includes("mobile") || lowerName.includes("react native") || lowerName.includes("flutter")) {
       category = "mobile";
     } else if (lowerName.includes("database") || lowerName.includes("sql") || lowerName.includes("api")) {
@@ -125,6 +125,7 @@
       window.PortfolioGitHub.error = err.message;
     } finally {
       window.PortfolioGitHub.loading = false;
+      window.dispatchEvent(new CustomEvent("portfolio:github-loaded"));
     }
   }
 

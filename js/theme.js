@@ -29,9 +29,14 @@
   }
 
   function applyTheme(theme) {
+    const body = document.body;
     if (theme === "light") {
       html.classList.remove(DARK_CLASS);
       html.classList.add(LIGHT_CLASS);
+      if (body) {
+        body.classList.remove(DARK_CLASS);
+        body.classList.add(LIGHT_CLASS);
+      }
       localStorage.setItem(THEME_KEY, "light");
       if (toggleText) toggleText.textContent = "Dark";
       if (sunIcon) sunIcon.style.display = "inline";
@@ -39,6 +44,10 @@
     } else {
       html.classList.remove(LIGHT_CLASS);
       html.classList.add(DARK_CLASS);
+      if (body) {
+        body.classList.remove(LIGHT_CLASS);
+        body.classList.add(DARK_CLASS);
+      }
       localStorage.setItem(THEME_KEY, "dark");
       if (toggleText) toggleText.textContent = "Light";
       if (sunIcon) sunIcon.style.display = "none";

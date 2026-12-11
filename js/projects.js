@@ -89,8 +89,7 @@
       return;
     }
 
-    // Replace local projects with real GitHub repos (keep local as fallback)
-    projects = window.PortfolioGitHub.repos.map((repo) => ({
+    const ghProjects = window.PortfolioGitHub.repos.map((repo) => ({
       id: repo.id,
       title: repo.title,
       category: repo.category,
@@ -103,6 +102,12 @@
       forks: repo.forks,
       updatedAt: repo.updatedAt,
     }));
+
+    const ghUrls = new Set(ghProjects.map((p) => (p.github || "").toLowerCase()));
+    const remainingLocal = localProjects.filter(
+      (p) => !ghUrls.has((p.github || "").toLowerCase())
+    );
+    projects = [...ghProjects, ...remainingLocal];
   }
 
   // ---------- Certification data ----------
@@ -191,14 +196,26 @@
           <p class="project-description">${escapeHtml(project.description)}</p>
           <div class="project-tech">${techChips}</div>
           <div class="project-actions">
-            <a href="${escapeHtml(project.github)}" class="btn btn-outline" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(project.title)} on GitHub">
-              <i data-lucide="github"></i>
-              <span>GitHub</span>
-            </a>
-            <a href="${escapeHtml(project.live)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Live demo of ${escapeHtml(project.title)}">
-              <span>Live Demo</span>
-              <i data-lucide="external-link"></i>
-            </a>
+            ${project.github && project.github !== "#"
+              ? `<a href="${escapeHtml(project.github)}" class="btn btn-outline" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(project.title)} on GitHub">
+                   <i data-lucide="github"></i>
+                   <span>GitHub</span>
+                 </a>`
+              : `<a href="project-detail.html?id=${escapeHtml(project.id)}" class="btn btn-outline" aria-label="View ${escapeHtml(project.title)} details">
+                   <i data-lucide="info"></i>
+                   <span>Details</span>
+                 </a>`
+            }
+            ${project.live && project.live !== "#"
+              ? `<a href="${escapeHtml(project.live)}" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Live demo of ${escapeHtml(project.title)}">
+                   <span>Live Demo</span>
+                   <i data-lucide="external-link"></i>
+                 </a>`
+              : `<a href="project-detail.html?id=${escapeHtml(project.id)}" class="btn btn-primary" aria-label="Explore ${escapeHtml(project.title)}">
+                   <span>View Project</span>
+                   <i data-lucide="arrow-right"></i>
+                 </a>`
+            }
           </div>
         </div>
       `;
@@ -275,10 +292,13 @@
         <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
         <p class="cert-org">${escapeHtml(cert.organization)}</p>
         <p class="cert-date">${escapeHtml(cert.date)}</p>
-        <a href="${escapeHtml(cert.link)}" class="cert-link" target="_blank" rel="noopener noreferrer" aria-label="View credential for ${escapeHtml(cert.title)}">
-          View credential
-          <i data-lucide="external-link"></i>
-        </a>
+        ${cert.link && cert.link !== "#"
+          ? `<a href="${escapeHtml(cert.link)}" class="cert-link" target="_blank" rel="noopener noreferrer" aria-label="View credential for ${escapeHtml(cert.title)}">
+               View credential
+               <i data-lucide="external-link"></i>
+             </a>`
+          : ""
+        }
       `;
 
       grid.appendChild(card);
@@ -299,26 +319,17 @@
 
   // ---------- Init ----------
   async function init() {
-    // Wait briefly for GitHub API to load, then merge
     if (window.PortfolioGitHub && !window.PortfolioGitHub.loading) {
       mergeGitHubRepos();
     } else {
-      // Poll briefly for GitHub data to arrive
-      let attempts = 0;
-      const waitForGitHub = setInterval(() => {
-        attempts++;
-        if (
-          window.PortfolioGitHub &&
-          !window.PortfolioGitHub.loading &&
-          window.PortfolioGitHub.repos.length > 0
-        ) {
-          clearInterval(waitForGitHub);
+      window.addEventListener(
+        "portfolio:github-loaded",
+        () => {
           mergeGitHubRepos();
-          renderProjects("all");
-        } else if (attempts > 50) {
-          clearInterval(waitForGitHub);
-        }
-      }, 100);
+          renderProjects(currentFilter);
+        },
+        { once: true }
+      );
     }
 
     renderProjects("all");
