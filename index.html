@@ -19,6 +19,8 @@
   <meta name="twitter:title" content="Shashank Bisht | Full Stack Developer Portfolio" />
   <meta name="twitter:description" content="MCA student and aspiring Full Stack Developer." />
 
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,8 +30,8 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Shashank Bisht | Full Stack Developer Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=2" />
-  <link rel="stylesheet" href="css/responsive.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/responsive.css?v=4" />
 </head>
 <body class="theme-dark" id="top">
   <!-- Skip to content (accessibility) -->
@@ -97,6 +99,10 @@
       <div class="floating-orb floating-2" style="bottom: 10%; right: 10%; width: 300px; height: 300px; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);"></div>
       <div class="hero-container">
         <div class="hero-content reveal">
+          <div class="availability-pill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span>Open to Software Developer &amp; Internship Roles</span>
+          </div>
           <div class="hero-badge">
             <i data-lucide="zap" class="badge-icon"></i>
             <span>MCA Student &bull; Full Stack Developer</span>
@@ -114,7 +120,15 @@
 
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary magnetic-btn">View My Work</a>
+            <button type="button" class="btn btn-outline" id="view-resume-btn" data-open-resume>
+              <i data-lucide="file-text"></i>
+              <span>View Resume</span>
+            </button>
             <a href="assets/resume/resume.md" class="btn btn-outline" download>Download Resume</a>
+            <button type="button" class="btn btn-outline" id="share-portfolio-btn" data-share-portfolio aria-label="Share portfolio link">
+              <i data-lucide="share-2"></i>
+              <span>Share</span>
+            </button>
           </div>
 
           <div class="hero-stats">
@@ -159,19 +173,31 @@
               <span>MCA Student</span>
             </div>
           </div>
-          <div class="code-snippet">
+          <div class="code-snippet interactive-terminal" aria-label="Interactive developer terminal">
             <div class="snippet-header">
               <div class="snippet-dots">
                 <span class="dot red"></span>
                 <span class="dot yellow"></span>
                 <span class="dot green"></span>
               </div>
-              <span class="snippet-lang">index.html</span>
+              <span class="snippet-lang">terminal</span>
+              <div class="terminal-tabs">
+                <button type="button" class="terminal-chip" data-term-cmd="whoami">whoami</button>
+                <button type="button" class="terminal-chip" data-term-cmd="skills">skills</button>
+                <button type="button" class="terminal-chip" data-term-cmd="projects">projects</button>
+                <button type="button" class="terminal-chip" data-term-cmd="clear">clear</button>
+              </div>
             </div>
             <div class="snippet-body">
-              <div class="code-line"><span class="code-tag">&lt;</span><span class="code-attr">section</span> <span class="code-attr">id=</span><span class="code-str">"hero"</span><span class="code-tag">&gt;</span></div>
-              <div class="code-line"><span class="code-tag">&lt;</span><span class="code-attr">h1</span><span class="code-tag">&gt;</span>Full Stack<span class="code-tag">&lt;/</span><span class="code-attr">h1</span><span class="code-tag">&gt;</span></div>
-              <div class="code-line"><span class="code-tag">&lt;/</span><span class="code-attr">section</span><span class="code-tag">&gt;</span></div>
+              <div class="terminal-output" id="hero-terminal-output">
+                <div><span class="term-cmd">$ whoami</span></div>
+                <div>Shashank Bisht — MCA Student &amp; Full Stack Developer.</div>
+                <div>Type <strong>help</strong> or click a chip above.</div>
+              </div>
+              <div class="terminal-input-row">
+                <span class="terminal-prompt">~$</span>
+                <input type="text" id="hero-terminal-input" class="terminal-input" placeholder="help, skills, contact..." aria-label="Terminal command input" autocomplete="off" />
+              </div>
             </div>
           </div>
         </div>
@@ -448,6 +474,10 @@
           <p class="section-subtitle">A selection of projects I've built. Edit data in <code>js/projects.js</code>.</p>
         </div>
 
+        <div class="github-summary-card reveal" id="github-summary-card">
+          <!-- GitHub summary injected by js/projects.js -->
+        </div>
+
         <div class="project-search reveal" style="margin-bottom: var(--space-6);">
           <div class="search-wrapper">
             <i data-lucide="search" style="width: 1.25rem; height: 1.25rem; color: var(--color-text-muted); position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%); z-index: 2;"></i>
@@ -576,6 +606,10 @@
                 <p class="info-value"><a href="https://github.com/shashank216A" target="_blank" rel="noopener noreferrer">github.com/shashank216A</a></p>
               </div>
             </div>
+            <div class="availability-pill" style="margin-top:var(--space-2);">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span>Available for Opportunities</span>
+            </div>
           </div>
 
           <form id="contact-form" class="contact-form reveal" novalidate aria-label="Contact form">
@@ -593,13 +627,23 @@
 
             <div class="form-group">
               <label for="subject" class="form-label">Subject</label>
+              <div class="subject-presets" aria-label="Quick subject presets">
+                <button type="button" class="preset-chip" data-subject="Job Opportunity">Job Opportunity</button>
+                <button type="button" class="preset-chip" data-subject="Internship Role">Internship</button>
+                <button type="button" class="preset-chip" data-subject="Freelance Project">Freelance Project</button>
+                <button type="button" class="preset-chip" data-subject="Collaboration">Collaboration</button>
+                <button type="button" class="preset-chip" data-subject="Say Hello">Say Hello</button>
+              </div>
               <input type="text" id="subject" name="subject" class="form-input" placeholder="What is this about?" />
             </div>
 
             <div class="form-group">
               <label for="message" class="form-label">Message <span class="form-required">*</span></label>
-              <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="Tell me about your project..." required aria-required="true"></textarea>
-              <span class="form-error" id="message-error"></span>
+              <textarea id="message" name="message" class="form-textarea" rows="5" maxlength="1000" placeholder="Tell me about your project..." required aria-required="true"></textarea>
+              <div class="textarea-meta">
+                <span class="form-error" id="message-error"></span>
+                <span class="char-counter" id="message-char-counter">0 / 1000</span>
+              </div>
             </div>
 
             <button type="submit" class="btn btn-primary form-submit-btn" id="form-submit-btn">
@@ -609,6 +653,36 @@
 
             <div class="form-message" id="form-message" role="alert" aria-live="polite"></div>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions / Hire Me CTA Strip -->
+    <section class="cta-banner-section" aria-label="Quick actions">
+      <div class="cta-banner reveal">
+        <div class="cta-banner-copy">
+          <h2 class="cta-banner-title">Looking for a Full Stack Developer?</h2>
+          <p class="cta-banner-text">
+            I'm actively looking for Software Developer and MCA internship opportunities. Let's build something great together.
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="mailto:shashankbisht764764@gmail.com" class="btn btn-primary">
+            <i data-lucide="mail"></i>
+            <span>Email Me</span>
+          </a>
+          <button type="button" class="btn btn-outline" data-open-resume>
+            <i data-lucide="file-text"></i>
+            <span>View Resume</span>
+          </button>
+          <a href="https://github.com/shashank216A" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i data-lucide="github"></i>
+            <span>GitHub</span>
+          </a>
+          <button type="button" class="btn btn-outline" data-open-shortcuts title="Keyboard Shortcuts">
+            <i data-lucide="keyboard"></i>
+            <span>Shortcuts</span>
+          </button>
         </div>
       </div>
     </section>
@@ -664,16 +738,17 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=2"></script>
-  <script src="js/navigation.js?v=2"></script>
-  <script src="js/github-api.js?v=2"></script>
-  <script src="js/projects.js?v=2"></script>
-  <script src="js/main.js?v=3"></script>
-  <script src="js/auth.js?v=2"></script>
-  <script src="js/scroll-progress.js?v=2"></script>
-  <script src="js/page-loader.js?v=2"></script>
-  <script src="js/magnetic-buttons.js?v=2"></script>
-  <script src="js/page-transitions.js?v=2"></script>
+  <script src="js/theme.js?v=4"></script>
+  <script src="js/navigation.js?v=4"></script>
+  <script src="js/github-api.js?v=4"></script>
+  <script src="js/projects.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
+  <script src="js/auth.js?v=4"></script>
+  <script src="js/scroll-progress.js?v=4"></script>
+  <script src="js/page-loader.js?v=4"></script>
+  <script src="js/magnetic-buttons.js?v=4"></script>
+  <script src="js/page-transitions.js?v=4"></script>
+  <script src="js/enhancements.js?v=4"></script>
   <script>
     // Generate realistic twinkle stars + shooting stars
     (function () {

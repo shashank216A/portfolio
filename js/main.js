@@ -140,7 +140,16 @@
           "Message sent to Shashank Bisht (shashankbisht764764@gmail.com). Thank you for reaching out!",
           "success"
         );
+        if (window.PortfolioToast) {
+          window.PortfolioToast.show("Message sent successfully!", "success");
+        }
         contactForm.reset();
+        const counterEl = document.getElementById("message-char-counter");
+        if (counterEl) {
+          counterEl.textContent = "0 / 1000";
+          counterEl.classList.remove("near-limit");
+        }
+        document.querySelectorAll(".preset-chip.active").forEach((c) => c.classList.remove("active"));
       } catch (err) {
         const mailtoUrl =
           `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}` +
@@ -251,6 +260,9 @@
       try {
         await navigator.clipboard.writeText(email);
         if (label) label.textContent = "Copied!";
+        if (window.PortfolioToast) {
+          window.PortfolioToast.show("Email copied: " + email, "success");
+        }
         setTimeout(() => {
           if (label) label.textContent = "Copy";
         }, 2000);
@@ -260,12 +272,98 @@
     });
   }
 
+  // ---------- Contact subject presets & character counter ----------
+  function initContactEnhancements() {
+    const subjectInput = document.getElementById("subject");
+    const presetChips = document.querySelectorAll(".preset-chip");
+    presetChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.getAttribute("data-subject") || chip.textContent.trim();
+        if (subjectInput) {
+          subjectInput.value = val;
+          subjectInput.focus();
+        }
+        presetChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+      });
+    });
+
+    const msgInput = document.getElementById("message");
+    const counter = document.getElementById("message-char-counter");
+    if (msgInput && counter) {
+      const maxLen = parseInt(msgInput.getAttribute("maxlength") || "1000", 10);
+      const updateCounter = () => {
+        const len = msgInput.value.length;
+        counter.textContent = `${len} / ${maxLen}`;
+        counter.classList.toggle("near-limit", len > maxLen * 0.85);
+      };
+      msgInput.addEventListener("input", updateCounter);
+      updateCounter();
+    }
+  }
+
+  // ---------- Interactive Hero Terminal ----------
+  function initHeroTerminal() {
+    const output = document.getElementById("hero-terminal-output");
+    const input = document.getElementById("hero-terminal-input");
+    const chips = document.querySelectorAll(".terminal-chip[data-term-cmd]");
+    if (!output || !input) return;
+
+    const commands = {
+      help: "Commands: whoami, skills, projects, contact, clear",
+      whoami: "Shashank Bisht — MCA Student & Full Stack Developer.",
+      skills: "JS (ES6+), HTML5, CSS3, Node.js, Express, React, MySQL, MongoDB, Git.",
+      projects: "TaskFlow, StoreFront, SpendWise, Libra API, Weatherly + live GitHub repos.",
+      contact: "Email: shashankbisht764764@gmail.com | GitHub: github.com/shashank216A",
+    };
+
+    function runCommand(rawCmd) {
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+
+      if (cmd === "clear") {
+        output.innerHTML = "";
+        return;
+      }
+
+      const line = document.createElement("div");
+      const cmdSpan = document.createElement("span");
+      cmdSpan.className = "term-cmd";
+      cmdSpan.textContent = "$ " + cmd;
+      line.appendChild(cmdSpan);
+
+      const reply = document.createElement("div");
+      reply.textContent =
+        commands[cmd] || `Unknown command "${cmd}". Type "help" for commands.`;
+
+      output.appendChild(line);
+      output.appendChild(reply);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        runCommand(input.value);
+        input.value = "";
+      }
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        runCommand(chip.getAttribute("data-term-cmd") || "");
+      });
+    });
+  }
+
   // ---------- Init ----------
   function init() {
     initIcons();
     initTyping();
     initScrollReveal();
     initCopyEmail();
+    initContactEnhancements();
+    initHeroTerminal();
   }
 
   if (document.readyState === "loading") {
