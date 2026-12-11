@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="description" content="Create your portfolio account — Shashank Bisht" />
   <meta name="author" content="Shashank Bisht" />
@@ -24,9 +25,10 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Sign Up | Shashank Bisht Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=5" />
-  <link rel="stylesheet" href="css/responsive.css?v=5" />
-  <link rel="stylesheet" href="css/features-suite.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/responsive.css?v=6" />
+  <link rel="stylesheet" href="css/features-suite.css?v=6" />
+  <link rel="stylesheet" href="css/pro-suite.css?v=6" />
 </head>
 <body class="theme-dark" id="top">
   <!-- Skip to content -->
@@ -205,16 +207,20 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=5"></script>
-  <script src="js/navigation.js?v=5"></script>
-  <script src="js/auth.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
-  <script src="js/scroll-progress.js?v=5"></script>
-  <script src="js/page-loader.js?v=5"></script>
-  <script src="js/magnetic-buttons.js?v=5"></script>
-  <script src="js/page-transitions.js?v=5"></script>
-  <script src="js/enhancements.js?v=5"></script>
-  <script src="js/suite-ui.js?v=5"></script>
+  <script src="js/theme.js?v=6"></script>
+  <script src="js/navigation.js?v=6"></script>
+  <script src="js/auth.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/scroll-progress.js?v=6"></script>
+  <script src="js/page-loader.js?v=6"></script>
+  <script src="js/magnetic-buttons.js?v=6"></script>
+  <script src="js/page-transitions.js?v=6"></script>
+  <script src="js/enhancements.js?v=6"></script>
+  <script src="js/suite-ui.js?v=6"></script>
+  <script src="js/pro-hero-nav.js?v=6"></script>
+  <script src="js/pro-projects-gh.js?v=6"></script>
+  <script src="js/pro-career-tools.js?v=6"></script>
+  <script src="js/pro-ux-studio.js?v=6"></script>
   <script>
     // Generate realistic twinkle stars + shooting stars
     (function () {
@@ -371,6 +377,15 @@
       }
 
       // Clear errors on input
+      confirmInput?.addEventListener("input", () => {
+        if (confirmInput.value && passwordInput.value === confirmInput.value) {
+          const el = document.getElementById("signup-confirm-password-error");
+          if (el) {
+            el.style.color = "var(--color-success)";
+            el.textContent = "Passwords match";
+          }
+        }
+      });
       [nameInput, emailInput, passwordInput, confirmInput].forEach((input) => {
         input.addEventListener("input", function () {
           showError(this.id, "");

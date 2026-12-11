@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Shashank Bisht — Dev Notes</title>
+    <link>https://shashank216A.github.io/portfolio/</link>
+    <description>Engineering notes and full-stack lessons by Shashank Bisht.</description>
+    <language>en-in</language>
+    <item>
+      <title>Structuring Modular Vanilla JavaScript Without a Bundler</title>
+      <link>https://shashank216A.github.io/portfolio/#dev-notes</link>
+      <description>How IIFE modules and custom events keep static portfolios fast and clean.</description>
+    </item>
+    <item>
+      <title>Designing Clean REST APIs for Student &amp; Full Stack Apps</title>
+      <link>https://shashank216A.github.io/portfolio/#dev-notes</link>
+      <description>Consistent HTTP status codes, input validation, and clear JSON error envelopes.</description>
+    </item>
+    <item>
+      <title>Accessible Forms: Avoiding Premature :invalid Red Borders</title>
+      <link>https://shashank216A.github.io/portfolio/#dev-notes</link>
+      <description>Why CSS :invalid hurts UX on empty required inputs and how explicit error states fix it.</description>
+    </item>
+  </channel>
+</rss>

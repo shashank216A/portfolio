@@ -11,7 +11,19 @@
       "src": "assets/icons/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Projects",
+      "url": "./projects.html",
+      "description": "Explore projects and live GitHub repos"
+    },
+    {
+      "name": "Skills",
+      "url": "./skills.html",
+      "description": "Browse technical skills matrix"
     }
   ]
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "shashank-portfolio-v5";
+const CACHE_NAME = "shashank-portfolio-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,12 +8,16 @@ const CORE_ASSETS = [
   "./login.html",
   "./signup.html",
   "./404.html",
+  "./offline.html",
+  "./thank-you.html",
   "./manifest.json",
   "./assets/icons/favicon.svg",
   "./assets/images/project-placeholder.svg",
-  "./css/style.css?v=5",
-  "./css/responsive.css?v=5",
-  "./css/features-suite.css?v=5"
+  "./assets/images/og-image.svg",
+  "./css/style.css?v=6",
+  "./css/responsive.css?v=6",
+  "./css/features-suite.css?v=6",
+  "./css/pro-suite.css?v=6"
 ];
 
 self.addEventListener("install", (event) => {
@@ -45,7 +49,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return res;
         })
-        .catch(() => caches.match(event.request).then((r) => r || caches.match("./index.html")))
+        .catch(() => caches.match(event.request).then((r) => r || caches.match("./offline.html")))
     );
     return;
   }

@@ -1,0 +1,11 @@
+/* TEAM */
+Developer: Shashank Bisht
+Email: shashankbisht764764@gmail.com
+GitHub: https://github.com/shashank216A
+Site: https://shashank216A.github.io/portfolio/
+
+/* TECHNOLOGY */
+Standards: HTML5, CSS3, ES6+ Vanilla JavaScript
+Icons: Lucide Icons
+Fonts: Inter, Plus Jakarta Sans
+Hosting: GitHub Pages
