@@ -130,7 +130,10 @@
         const data = await response.json().catch(() => ({}));
 
         if (!response.ok || data.success === "false" || data.success === false) {
-          throw new Error(data.message || "Could not send via form service.");
+          const msg = (data && data.message) || "Could not send via form service.";
+          const err = new Error(msg);
+          err.isActivation = /activat/i.test(msg);
+          throw err;
         }
 
         showFormMessage(
@@ -144,9 +147,15 @@
           `&body=${encodeURIComponent(`From: ${senderName} (${senderEmail})\n\n${messageText}`)}`;
 
         if (formMessage) {
-          formMessage.innerHTML =
-            `Could not send automatically right now. ` +
-            `<a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;font-weight:600;">Click here to send via your email app</a>.`;
+          if (err && err.isActivation) {
+            formMessage.innerHTML =
+              `One-time setup needed: check <strong>${recipientEmail}</strong> (and Spam folder) and click <strong>"Activate Form"</strong> in the email from FormSubmit, then send again. ` +
+              `<a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;font-weight:600;">Or click here to send via your email app</a>.`;
+          } else {
+            formMessage.innerHTML =
+              `Could not send automatically right now. ` +
+              `<a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;font-weight:600;">Click here to send via your email app</a>.`;
+          }
           formMessage.className = "form-message error";
           formMessage.setAttribute("aria-hidden", "false");
         }
