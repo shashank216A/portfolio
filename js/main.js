@@ -200,7 +200,10 @@
         contactForm.getAttribute("action") || `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
 
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 45000) : null;
+      const slowHintTimer = setTimeout(() => {
+        if (btnLoading) btnLoading.textContent = "Delivering (~20s)...";
+      }, 6000);
 
       try {
         const response = await fetch(endpoint, {
@@ -238,6 +241,8 @@
         throw err;
       } finally {
         if (timer) clearTimeout(timer);
+        clearTimeout(slowHintTimer);
+        if (btnLoading) btnLoading.textContent = "Sending...";
       }
     }
 
