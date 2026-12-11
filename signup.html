@@ -24,8 +24,9 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Sign Up | Shashank Bisht Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=4" />
-  <link rel="stylesheet" href="css/responsive.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/responsive.css?v=5" />
+  <link rel="stylesheet" href="css/features-suite.css?v=5" />
 </head>
 <body class="theme-dark" id="top">
   <!-- Skip to content -->
@@ -125,6 +126,10 @@
                   <i data-lucide="eye"></i>
                 </button>
               </div>
+              <div class="pw-strength-wrap">
+                <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-strength-fill"></div></div>
+                <span class="pw-strength-label" id="pw-strength-label">Password strength: enter 6+ chars</span>
+              </div>
               <span class="form-error-text" id="signup-password-error"></span>
             </div>
 
@@ -200,15 +205,16 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=4"></script>
-  <script src="js/navigation.js?v=4"></script>
-  <script src="js/auth.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
-  <script src="js/scroll-progress.js?v=4"></script>
-  <script src="js/page-loader.js?v=4"></script>
-  <script src="js/magnetic-buttons.js?v=4"></script>
-  <script src="js/page-transitions.js?v=4"></script>
-  <script src="js/enhancements.js?v=4"></script>
+  <script src="js/theme.js?v=5"></script>
+  <script src="js/navigation.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+  <script src="js/scroll-progress.js?v=5"></script>
+  <script src="js/page-loader.js?v=5"></script>
+  <script src="js/magnetic-buttons.js?v=5"></script>
+  <script src="js/page-transitions.js?v=5"></script>
+  <script src="js/enhancements.js?v=5"></script>
+  <script src="js/suite-ui.js?v=5"></script>
   <script>
     // Generate realistic twinkle stars + shooting stars
     (function () {
@@ -337,6 +343,31 @@
         submitBtn.disabled = isSubmitting;
         btnText.style.display = isSubmitting ? "none" : "inline";
         btnLoading.style.display = isSubmitting ? "inline" : "none";
+      }
+
+      // Password strength meter (#111)
+      const pwFill = document.getElementById("pw-strength-fill");
+      const pwLabel = document.getElementById("pw-strength-label");
+      if (passwordInput && pwFill && pwLabel) {
+        passwordInput.addEventListener("input", () => {
+          const val = passwordInput.value;
+          let score = 0;
+          if (val.length >= 6) score++;
+          if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+          if (/\d/.test(val)) score++;
+          if (/[^A-Za-z0-9]/.test(val)) score++;
+          const states = [
+            { w: "0%", c: "transparent", t: "Password strength: enter 6+ chars" },
+            { w: "25%", c: "#ef4444", t: "Weak — add numbers or uppercase" },
+            { w: "55%", c: "#f59e0b", t: "Fair — add a symbol for strong" },
+            { w: "80%", c: "#06b6d4", t: "Good password" },
+            { w: "100%", c: "#22c55e", t: "Strong password" },
+          ];
+          const st = states[val ? Math.max(1, score) : 0];
+          pwFill.style.width = st.w;
+          pwFill.style.background = st.c;
+          pwLabel.textContent = st.t;
+        });
       }
 
       // Clear errors on input

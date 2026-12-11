@@ -30,8 +30,20 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Shashank Bisht | Full Stack Developer Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=4" />
-  <link rel="stylesheet" href="css/responsive.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/responsive.css?v=5" />
+  <link rel="stylesheet" href="css/features-suite.css?v=5" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Shashank Bisht",
+      "url": "https://shashank216A.github.io/portfolio/",
+      "email": "mailto:shashankbisht764764@gmail.com",
+      "sameAs": ["https://github.com/shashank216A"],
+      "jobTitle": "Full Stack Developer & MCA Student"
+    }
+  </script>
 </head>
 <body class="theme-dark" id="top">
   <!-- Skip to content (accessibility) -->
@@ -99,9 +111,19 @@
       <div class="floating-orb floating-2" style="bottom: 10%; right: 10%; width: 300px; height: 300px; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);"></div>
       <div class="hero-container">
         <div class="hero-content reveal">
-          <div class="availability-pill">
-            <span class="availability-dot" aria-hidden="true"></span>
-            <span>Open to Software Developer &amp; Internship Roles</span>
+          <div class="hero-meta-bar">
+            <div class="availability-pill" style="margin-bottom:0;">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span>Open to Software Developer &amp; Internship Roles</span>
+            </div>
+            <div class="meta-pill">
+              <i data-lucide="clock"></i>
+              <span id="hero-greeting-text">IST Local Time</span>
+            </div>
+            <div class="meta-pill">
+              <i data-lucide="sparkles"></i>
+              <span id="hero-status-ticker">Building: Portfolio v2</span>
+            </div>
           </div>
           <div class="hero-badge">
             <i data-lucide="zap" class="badge-icon"></i>
@@ -173,7 +195,7 @@
               <span>MCA Student</span>
             </div>
           </div>
-          <div class="code-snippet interactive-terminal" aria-label="Interactive developer terminal">
+          <div class="code-snippet interactive-terminal" id="hero-terminal-card" aria-label="Interactive developer terminal">
             <div class="snippet-header">
               <div class="snippet-dots">
                 <span class="dot red"></span>
@@ -181,10 +203,16 @@
                 <span class="dot green"></span>
               </div>
               <span class="snippet-lang">terminal</span>
+              <select id="term-theme-select" aria-label="Terminal theme" style="background:transparent;border:none;color:var(--color-text-muted);font-size:0.68rem;cursor:pointer;">
+                <option value="default">Default</option>
+                <option value="matrix">Matrix</option>
+                <option value="dracula">Dracula</option>
+                <option value="ubuntu">Ubuntu</option>
+              </select>
               <div class="terminal-tabs">
                 <button type="button" class="terminal-chip" data-term-cmd="whoami">whoami</button>
                 <button type="button" class="terminal-chip" data-term-cmd="skills">skills</button>
-                <button type="button" class="terminal-chip" data-term-cmd="projects">projects</button>
+                <button type="button" class="terminal-chip" data-term-cmd="game">game</button>
                 <button type="button" class="terminal-chip" data-term-cmd="clear">clear</button>
               </div>
             </div>
@@ -502,8 +530,14 @@
             <p>No projects found matching that filter.</p>
           </div>
         </div>
+
+        <div class="github-insights-grid" id="github-insights"></div>
       </div>
     </section>
+
+    <div class="section-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="var(--color-surface)" d="M0,16 C360,48 1080,0 1440,32 L1440,48 L0,48 Z"></path></svg>
+    </div>
 
     <!-- Education Section -->
     <section id="education" class="section education" aria-labelledby="education-heading">
@@ -610,9 +644,50 @@
               <span class="availability-dot" aria-hidden="true"></span>
               <span>Available for Opportunities</span>
             </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:var(--space-4);">
+              <button type="button" class="btn btn-outline" id="save-vcard-btn" style="padding:0.45rem 0.9rem;font-size:0.82rem;">
+                <i data-lucide="contact"></i><span>Save Contact (.vcf)</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="qr-share-btn" style="padding:0.45rem 0.9rem;font-size:0.82rem;">
+                <i data-lucide="qr-code"></i><span>QR Share</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="gmail-compose-btn" style="padding:0.45rem 0.9rem;font-size:0.82rem;">
+                <i data-lucide="send"></i><span>Open Gmail</span>
+              </button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--color-text-muted);margin-top:var(--space-3);">Want to schedule a call? Send a message with your preferred time slot.</p>
           </div>
 
           <form id="contact-form" class="contact-form reveal" novalidate aria-label="Contact form">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="skills-filter-pills" style="justify-content:flex-start;margin-bottom:var(--space-5);" role="group" aria-label="Contact form mode">
+              <button type="button" class="skills-filter-btn active" data-inquiry-mode="quick" style="padding:0.3rem 0.85rem;font-size:0.8rem;">Quick Message</button>
+              <button type="button" class="skills-filter-btn" data-inquiry-mode="brief" style="padding:0.3rem 0.85rem;font-size:0.8rem;">Guided Project Inquiry</button>
+            </div>
+
+            <div id="inquiry-mode-panel" style="display:none;margin-bottom:var(--space-5);padding:var(--space-4);border-radius:var(--radius-md);background:var(--color-bg);border:var(--border-width) solid var(--color-border);">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                <div>
+                  <label for="inquiry-type" class="form-label" style="font-size:0.8rem;">Project Type</label>
+                  <select id="inquiry-type" class="sort-select" style="width:100%;">
+                    <option value="Full Stack Web App">Full Stack Web App</option>
+                    <option value="Frontend UI">Frontend UI</option>
+                    <option value="REST API / Backend">REST API / Backend</option>
+                    <option value="Internship / Role">Internship / Job Role</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="inquiry-timeline" class="form-label" style="font-size:0.8rem;">Timeline</label>
+                  <select id="inquiry-timeline" class="sort-select" style="width:100%;">
+                    <option value="Immediate">Immediate</option>
+                    <option value="Within 2-4 weeks">Within 2–4 weeks</option>
+                    <option value="Flexible">Flexible</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
             <div class="form-group">
               <label for="name" class="form-label">Full Name <span class="form-required">*</span></label>
               <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required aria-required="true" />
@@ -635,6 +710,21 @@
                 <button type="button" class="preset-chip" data-subject="Say Hello">Say Hello</button>
               </div>
               <input type="text" id="subject" name="subject" class="form-input" placeholder="What is this about?" />
+            </div>
+
+            <div class="form-group">
+              <label for="job-link" class="form-label">Job / Project Link <span style="color:var(--color-text-muted);font-weight:400;">(Optional)</span></label>
+              <input type="url" id="job-link" class="form-input" placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">How did you find me? <span style="color:var(--color-text-muted);font-weight:400;">(Optional)</span></span>
+              <div class="subject-presets">
+                <button type="button" class="preset-chip referral-chip">GitHub</button>
+                <button type="button" class="preset-chip referral-chip">LinkedIn</button>
+                <button type="button" class="preset-chip referral-chip">Search</button>
+                <button type="button" class="preset-chip referral-chip">Referral</button>
+              </div>
             </div>
 
             <div class="form-group">
@@ -738,17 +828,19 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=4"></script>
-  <script src="js/navigation.js?v=4"></script>
-  <script src="js/github-api.js?v=4"></script>
-  <script src="js/projects.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
-  <script src="js/auth.js?v=4"></script>
-  <script src="js/scroll-progress.js?v=4"></script>
-  <script src="js/page-loader.js?v=4"></script>
-  <script src="js/magnetic-buttons.js?v=4"></script>
-  <script src="js/page-transitions.js?v=4"></script>
-  <script src="js/enhancements.js?v=4"></script>
+  <script src="js/theme.js?v=5"></script>
+  <script src="js/navigation.js?v=5"></script>
+  <script src="js/github-api.js?v=5"></script>
+  <script src="js/projects.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
+  <script src="js/scroll-progress.js?v=5"></script>
+  <script src="js/page-loader.js?v=5"></script>
+  <script src="js/magnetic-buttons.js?v=5"></script>
+  <script src="js/page-transitions.js?v=5"></script>
+  <script src="js/enhancements.js?v=5"></script>
+  <script src="js/career-suite.js?v=5"></script>
+  <script src="js/suite-ui.js?v=5"></script>
   <script>
     // Generate realistic twinkle stars + shooting stars
     (function () {

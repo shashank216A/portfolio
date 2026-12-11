@@ -24,8 +24,9 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Login | Shashank Bisht Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=4" />
-  <link rel="stylesheet" href="css/responsive.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/responsive.css?v=5" />
+  <link rel="stylesheet" href="css/features-suite.css?v=5" />
 </head>
 <body class="theme-dark" id="top">
   <!-- Skip to content -->
@@ -132,6 +133,11 @@
               <span class="btn-loading">Signing in...</span>
             </button>
 
+            <button type="button" class="btn btn-outline" id="demo-login-btn" style="width:100%;margin-top:0.65rem;">
+              <i data-lucide="sparkles"></i>
+              <span>Try One-Click Demo Login</span>
+            </button>
+
             <div class="form-message" id="login-form-message" role="alert" aria-live="polite"></div>
           </form>
 
@@ -187,15 +193,16 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=4"></script>
-  <script src="js/navigation.js?v=4"></script>
-  <script src="js/auth.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
-  <script src="js/scroll-progress.js?v=4"></script>
-  <script src="js/page-loader.js?v=4"></script>
-  <script src="js/magnetic-buttons.js?v=4"></script>
-  <script src="js/page-transitions.js?v=4"></script>
-  <script src="js/enhancements.js?v=4"></script>
+  <script src="js/theme.js?v=5"></script>
+  <script src="js/navigation.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+  <script src="js/scroll-progress.js?v=5"></script>
+  <script src="js/page-loader.js?v=5"></script>
+  <script src="js/magnetic-buttons.js?v=5"></script>
+  <script src="js/page-transitions.js?v=5"></script>
+  <script src="js/enhancements.js?v=5"></script>
+  <script src="js/suite-ui.js?v=5"></script>
   <script>
     // Generate realistic twinkle stars + shooting stars
     (function () {
@@ -292,6 +299,18 @@
           showMessage("Accounts are stored locally in your browser. Use Sign Up to create a new account.", "error");
         });
       }
+
+      document.getElementById("demo-login-btn")?.addEventListener("click", async function () {
+        const demoEmail = "demo@portfolio.local";
+        const demoPass = "Demo1234!";
+        try {
+          await window.PortfolioAuth.login(demoEmail, demoPass);
+        } catch {
+          await window.PortfolioAuth.signup("Demo Recruiter", demoEmail, demoPass);
+        }
+        showMessage("Signed in as Demo Recruiter! Redirecting...", "success");
+        setTimeout(() => { window.location.href = "index.html"; }, 600);
+      });
 
       function showError(inputId, message) {
         const errorEl = document.getElementById(inputId + "-error");
