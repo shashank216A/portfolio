@@ -84,7 +84,7 @@
     } catch {}
   }
 
-  // ---------- Circular Back-to-Top Progress Ring & % Pill (#36, #109) ----------
+  // ---------- Circular Back-to-Top Progress Ring ----------
   function initScrollWidgets() {
     const backTop = document.getElementById("back-to-top");
     let circle = null;
@@ -97,16 +97,10 @@
       circle = svg.querySelector("circle");
     }
 
-    const pill = document.createElement("div");
-    pill.className = "scroll-pct-pill";
-    pill.textContent = "0% read";
-    document.body.appendChild(pill);
-
     function update() {
       const st = document.documentElement.scrollTop || document.body.scrollTop;
       const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const pct = sh > 0 ? Math.min(100, Math.round((st / sh) * 100)) : 0;
-      pill.textContent = `${pct}% read`;
       if (circle) {
         circle.style.strokeDashoffset = String(126 - (126 * pct) / 100);
       }

@@ -374,8 +374,8 @@ html[data-outlines="true"] * { outline: 1px solid rgba(99, 102, 241, 0.25) !impo
    ========================================================================== */
 .chatbot-launcher {
   position: fixed;
-  right: 1.25rem;
-  bottom: 3.5rem;
+  right: 1.5rem;
+  bottom: 1.5rem;
   z-index: 9992;
   width: 54px;
   height: 54px;
@@ -420,8 +420,8 @@ html[data-outlines="true"] * { outline: 1px solid rgba(99, 102, 241, 0.25) !impo
 
 .chatbot-window {
   position: fixed;
-  right: 1.25rem;
-  bottom: 7.4rem;
+  right: 1.5rem;
+  bottom: 5.6rem;
   z-index: 9994;
   width: 365px;
   max-width: calc(100vw - 2rem);

@@ -666,7 +666,6 @@
   function init() {
     injectNavbarUtilities();
     initKeyboardShortcuts();
-    initSideDots();
     initGlobalButtons();
   }
 
