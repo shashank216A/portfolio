@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="description" content="Shashank Bisht — BCA Graduate from Graphic Era Hill University. Portfolio showcasing Web, C++, and AI/ML projects, skills, and contact information." />
   <meta name="author" content="Shashank Bisht" />
-  <meta name="keywords" content="Shashank Bisht, BCA, Graphic Era Hill University, Software Developer, Python, C++, JavaScript, AI, ML, Portfolio" />
+  <meta name="keywords" content="Shashank Bisht, BCA, Graphic Era Hill University, Software Developer, Python, C++, JavaScript, TensorFlow, Keras, scikit-learn, OpenCV, AI, ML, Portfolio" />
 
   <!-- Open Graph metadata -->
   <meta property="og:title" content="Shashank Bisht | Software &amp; Web Developer Portfolio" />
@@ -34,10 +34,10 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Shashank Bisht | Software &amp; Web Developer Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=9" />
-  <link rel="stylesheet" href="css/responsive.css?v=9" />
-  <link rel="stylesheet" href="css/features-suite.css?v=9" />
-  <link rel="stylesheet" href="css/pro-suite.css?v=9" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/responsive.css?v=10" />
+  <link rel="stylesheet" href="css/features-suite.css?v=10" />
+  <link rel="stylesheet" href="css/pro-suite.css?v=10" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,7 +49,8 @@
       "alumniOf": "Graphic Era Hill University",
       "address": { "@type": "PostalAddress", "addressLocality": "Haldwani", "addressRegion": "Uttarakhand", "addressCountry": "IN" },
       "sameAs": ["https://github.com/shashank216A"],
-      "jobTitle": "Software Developer & BCA Graduate"
+      "jobTitle": "Software Developer & BCA Graduate",
+      "knowsAbout": ["HTML5", "CSS3", "JavaScript", "C", "C++", "Python", "Java", "MySQL", "TensorFlow", "Keras", "scikit-learn", "OpenCV", "Data Structures and Algorithms", "Git"]
     }
   </script>
 </head>
@@ -483,12 +484,6 @@
           </div>
         </div>
 
-        <div class="skills-note reveal">
-          <p><i data-lucide="info" class="note-icon"></i>
-            Skill levels (Beginner / Intermediate / Proficient / Learning) are intentionally honest and editable.
-            Update them in <code>index.html</code> under the Skills section as you grow.
-          </p>
-        </div>
       </div>
     </section>
 
@@ -498,7 +493,7 @@
         <div class="section-header reveal">
           <h2 id="projects-heading" class="section-title">Featured <span class="section-title-accent">Projects</span></h2>
           <div class="section-divider"></div>
-          <p class="section-subtitle">A selection of projects I've built. Edit data in <code>js/projects.js</code>.</p>
+          <p class="section-subtitle">Selected web apps, C++ systems, and Python AI/ML builds with interactive demos.</p>
         </div>
 
         <div class="github-summary-card reveal" id="github-summary-card">
@@ -689,13 +684,13 @@
 
             <div class="form-group">
               <label for="name" class="form-label">Full Name <span class="form-required">*</span></label>
-              <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required aria-required="true" />
+              <input type="text" id="name" name="name" class="form-input" autocomplete="name" placeholder="Enter your name" required aria-required="true" />
               <span class="form-error" id="name-error"></span>
             </div>
 
             <div class="form-group">
               <label for="email" class="form-label">Email Address <span class="form-required">*</span></label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required aria-required="true" />
+              <input type="email" id="email" name="email" class="form-input" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-required="true" />
               <span class="form-error" id="email-error"></span>
             </div>
 
@@ -752,7 +747,7 @@
         <div class="cta-banner-copy">
           <h2 class="cta-banner-title">Looking for a Full Stack Developer?</h2>
           <p class="cta-banner-text">
-            I'm actively looking for Software Developer and MCA internship opportunities. Let's build something great together.
+            I'm actively looking for Software Developer, Python AI/ML, and Entry-Level Engineering opportunities. Let's build something great together.
           </p>
         </div>
         <div class="cta-banner-actions">
@@ -827,97 +822,25 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=9"></script>
-  <script src="js/navigation.js?v=9"></script>
-  <script src="js/github-api.js?v=9"></script>
-  <script src="js/projects.js?v=9"></script>
-  <script src="js/main.js?v=9"></script>
-  <script src="js/auth.js?v=9"></script>
-  <script src="js/scroll-progress.js?v=9"></script>
-  <script src="js/page-loader.js?v=9"></script>
-  <script src="js/magnetic-buttons.js?v=9"></script>
-  <script src="js/page-transitions.js?v=9"></script>
-  <script src="js/enhancements.js?v=9"></script>
-  <script src="js/career-suite.js?v=9"></script>
-  <script src="js/suite-ui.js?v=9"></script>
-  <script src="js/stars.js?v=9"></script>
-  <script src="js/pro-hero-nav.js?v=9"></script>
-  <script src="js/pro-projects-gh.js?v=9"></script>
-  <script src="js/pro-career-tools.js?v=9"></script>
-  <script src="js/pro-ux-studio.js?v=9"></script>
-  <script src="js/chatbot.js?v=9"></script>
-  <script>
-    // Generate realistic twinkle stars + shooting stars
-    (function () {
-      const starsContainer = document.getElementById("stars-bg");
-      if (!starsContainer) return;
-
-      // Clear any existing stars
-      starsContainer.innerHTML = "";
-
-      // ---------- Twinkle stars ----------
-      const starCount = 120;
-      const depths = ["depth-1", "depth-2", "depth-3"];
-      const styles = ["slow", "fast"];
-
-      for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star " + depths[Math.floor(Math.random() * depths.length)] + " " + styles[Math.floor(Math.random() * styles.length)];
-
-        const x = Math.random() * 100;
-        const y = Math.random() * 100;
-
-        // Depth affects size, speed, opacity
-        const depth = star.classList.contains("depth-1") ? 1 : star.classList.contains("depth-2") ? 2 : 3;
-        const size = Math.random() * (depth === 1 ? 2.5 : depth === 2 ? 1.8 : 1.2) + 0.5;
-        const opacity = Math.random() * 0.5 + (depth === 1 ? 0.4 : depth === 2 ? 0.3 : 0.2);
-        const glow = depth === 1 ? 8 : depth === 2 ? 5 : 3;
-        const duration = Math.random() * (depth === 1 ? 6 : depth === 2 ? 5 : 4) + 3;
-        const delay = Math.random() * 8;
-        const scale = Math.random() * 0.5 + 0.7;
-        const peakScale = scale + Math.random() * 0.3 + 0.1;
-
-        star.style.left = x + "%";
-        star.style.top = y + "%";
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        star.style.opacity = opacity;
-        star.style.setProperty("--duration", duration + "s");
-        star.style.setProperty("--delay", delay + "s");
-        star.style.setProperty("--opacity", opacity);
-        star.style.setProperty("--peak-opacity", Math.min(opacity + 0.4, 1));
-        star.style.setProperty("--scale", scale);
-        star.style.setProperty("--peak-scale", peakScale);
-        star.style.setProperty("--glow", glow + "px");
-
-        starsContainer.appendChild(star);
-      }
-
-      // ---------- Shooting stars ----------
-      const shootingCount = 3;
-      for (let i = 0; i < shootingCount; i++) {
-        const shooting = document.createElement("div");
-        shooting.className = "shooting-star";
-
-        const startX = Math.random() * 100;
-        const startY = Math.random() * 40;
-        const endX = startX + (Math.random() * 300 + 100);
-        const endY = startY + (Math.random() * 200 + 100);
-        const duration = Math.random() * 3 + 2;
-        const delay = Math.random() * 15;
-
-        shooting.style.left = startX + "vw";
-        shooting.style.top = startY + "vh";
-        shooting.style.setProperty("--start-x", startX + "vw");
-        shooting.style.setProperty("--start-y", startY + "vh");
-        shooting.style.setProperty("--end-x", endX + "vw");
-        shooting.style.setProperty("--end-y", endY + "vh");
-        shooting.style.setProperty("--shoot-duration", duration + "s");
-        shooting.style.setProperty("--shoot-delay", delay + "s");
-
-        starsContainer.appendChild(shooting);
-      }
-    })();
-  </script>
+  <script src="js/theme.js?v=10"></script>
+  <script src="js/navigation.js?v=10"></script>
+  <script src="js/github-api.js?v=10"></script>
+  <script src="js/projects.js?v=10"></script>
+  <script src="js/qr.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/auth.js?v=10"></script>
+  <script src="js/scroll-progress.js?v=10"></script>
+  <script src="js/page-loader.js?v=10"></script>
+  <script src="js/magnetic-buttons.js?v=10"></script>
+  <script src="js/page-transitions.js?v=10"></script>
+  <script src="js/enhancements.js?v=10"></script>
+  <script src="js/career-suite.js?v=10"></script>
+  <script src="js/suite-ui.js?v=10"></script>
+  <script src="js/stars.js?v=10"></script>
+  <script src="js/pro-hero-nav.js?v=10"></script>
+  <script src="js/pro-projects-gh.js?v=10"></script>
+  <script src="js/pro-career-tools.js?v=10"></script>
+  <script src="js/pro-ux-studio.js?v=10"></script>
+  <script src="js/chatbot.js?v=10"></script>
 </body>
 </html>

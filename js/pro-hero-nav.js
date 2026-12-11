@@ -114,9 +114,9 @@
     // Preferred Stack Pill Row, Years/Months Counter, Work Auth & Quick Bio Copy (#121, #126, #127, #128, #129)
     const actionsEl = heroContent.querySelector(".hero-actions");
     if (actionsEl && !heroContent.querySelector("#hero-pro-strip")) {
-      const start = new Date(2022, 0, 1);
+      const start = new Date(2023, 7, 1);
       const now = new Date();
-      const months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+      const months = Math.max(1, (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth()));
       const yrs = Math.floor(months / 12);
       const remM = months % 12;
 
@@ -186,10 +186,10 @@
         const orbit = document.createElement("div");
         orbit.className = "tech-orbit-ring";
         orbit.innerHTML = `
-          <span class="orbit-node" style="top:-10px;left:45%;">JS</span>
-          <span class="orbit-node" style="bottom:-10px;left:45%;">Node</span>
+          <span class="orbit-node" style="top:-10px;left:45%;">Python</span>
+          <span class="orbit-node" style="bottom:-10px;left:45%;">C++</span>
           <span class="orbit-node" style="left:-14px;top:45%;">SQL</span>
-          <span class="orbit-node" style="right:-14px;top:45%;">Git</span>
+          <span class="orbit-node" style="right:-14px;top:45%;">JS</span>
         `;
         profileCard.parentNode.insertBefore(orbit, profileCard);
 

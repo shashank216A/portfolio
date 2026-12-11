@@ -27,17 +27,22 @@
   loader.appendChild(loaderText);
   document.body.appendChild(loader);
 
-  // Hide loader once page is fully loaded
+  // Hide loader promptly on DOM ready, load, or failsafe timeout
+  let dismissed = false;
   function hideLoader() {
+    if (dismissed) return;
+    dismissed = true;
     loader.classList.add("hidden");
     setTimeout(() => {
       loader.remove();
-    }, 600);
+    }, 400);
   }
 
-  if (document.readyState === "complete") {
-    hideLoader();
+  if (document.readyState === "interactive" || document.readyState === "complete") {
+    setTimeout(hideLoader, 120);
   } else {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(hideLoader, 120));
     window.addEventListener("load", hideLoader);
   }
+  setTimeout(hideLoader, 1500);
 })();

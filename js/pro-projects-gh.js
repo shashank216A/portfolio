@@ -120,29 +120,56 @@
     }
 
     const statsBar = summary.querySelector(".github-summary-stats");
-    if (statsBar && !document.getElementById("gh-refresh-cache-btn")) {
+    if (statsBar) {
       const syncTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const tsBadge = document.createElement("span");
-      tsBadge.className = "gh-stat-pill";
+      let tsBadge = document.getElementById("gh-sync-badge");
+      if (!tsBadge) {
+        tsBadge = document.createElement("span");
+        tsBadge.id = "gh-sync-badge";
+        tsBadge.className = "gh-stat-pill";
+        statsBar.appendChild(tsBadge);
+      }
       tsBadge.textContent = `Synced ${syncTime}`;
 
-      const refBtn = document.createElement("button");
-      refBtn.type = "button";
-      refBtn.id = "gh-refresh-cache-btn";
-      refBtn.className = "preset-chip";
-      refBtn.textContent = "Refresh GitHub";
-      refBtn.addEventListener("click", () => {
-        sessionStorage.removeItem("portfolio_github_cache_v2");
-        gh?.init?.();
-        window.PortfolioToast?.show("Refreshing GitHub data...", "info");
-      });
-
-      statsBar.appendChild(tsBadge);
-      statsBar.appendChild(refBtn);
+      if (!document.getElementById("gh-refresh-cache-btn")) {
+        const refBtn = document.createElement("button");
+        refBtn.type = "button";
+        refBtn.id = "gh-refresh-cache-btn";
+        refBtn.className = "preset-chip";
+        refBtn.textContent = "Refresh GitHub";
+        refBtn.addEventListener("click", () => {
+          sessionStorage.removeItem("portfolio_github_cache_v2");
+          gh?.init?.();
+          window.PortfolioToast?.show("Refreshing GitHub data...", "info");
+        });
+        statsBar.appendChild(refBtn);
+      }
     }
 
-    if (insights && !document.getElementById("gh-lang-donut-card")) {
-      const langs = (gh && gh.topLanguages && gh.topLanguages.length > 0) ? gh.topLanguages : ["JavaScript", "HTML", "CSS"];
+    if (insights) {
+      const prevCard = document.getElementById("gh-lang-donut-card");
+      if (prevCard) prevCard.remove();
+
+      const repos = (gh && gh.repos) || [];
+      const counts = {};
+      repos.forEach((r) => {
+        if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+      });
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const palette = ["#6366f1", "#10b981", "#06b6d4", "#f43f5e", "#f59e0b"];
+      const circ = 2 * Math.PI * 36;
+      const total = entries.reduce((s, e) => s + e[1], 0) || 1;
+      let offset = 0;
+      const arcs = entries.length > 0
+        ? entries.slice(0, 5).map(([lang, cnt], i) => {
+            const len = (cnt / total) * circ;
+            const arc = `<circle cx="50" cy="50" r="36" fill="none" stroke="${palette[i % palette.length]}" stroke-width="12" stroke-dasharray="${len.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="-${offset.toFixed(1)}"><title>${escapeHtml(lang)}: ${Math.round((cnt / total) * 100)}%</title></circle>`;
+            offset += len;
+            return arc;
+          }).join("")
+        : `<circle cx="50" cy="50" r="36" fill="none" stroke="#6366f1" stroke-width="12" stroke-dasharray="${(circ * 0.7).toFixed(1)} ${circ.toFixed(1)}"/>`;
+
+      const langs = entries.length > 0 ? entries.map((e) => `${e[0]} (${Math.round((e[1] / total) * 100)}%)`) : ((gh && gh.topLanguages && gh.topLanguages.length > 0) ? gh.topLanguages : ["JavaScript", "HTML", "CSS"]);
       const card = document.createElement("div");
       card.className = "insight-card";
       card.id = "gh-lang-donut-card";
@@ -151,11 +178,10 @@
         <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
           <svg viewBox="0 0 100 100" width="84" height="84" aria-label="Language distribution chart">
             <circle cx="50" cy="50" r="36" fill="none" stroke="var(--color-border)" stroke-width="12"/>
-            <circle cx="50" cy="50" r="36" fill="none" stroke="#6366f1" stroke-width="12" stroke-dasharray="140 226"/>
-            <circle cx="50" cy="50" r="36" fill="none" stroke="#10b981" stroke-width="12" stroke-dasharray="55 226" stroke-dashoffset="-140"/>
+            ${arcs}
           </svg>
           <div style="font-size:0.84rem;color:var(--color-text-secondary);">
-            <div><strong>Primary:</strong> ${escapeHtml(langs.join(", "))}</div>
+            <div><strong>Distribution:</strong> ${escapeHtml(langs.slice(0, 4).join(", "))}</div>
             <button type="button" class="preset-chip" id="browse-repo-tree-btn" style="margin-top:0.5rem;">Peek Repo Files (portfolio)</button>
           </div>
         </div>

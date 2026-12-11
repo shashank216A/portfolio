@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Marine Debris Detection Showcase | Shashank Bisht</title>
+  <link rel="stylesheet" href="../css/style.css?v=10" />
+  <style>
+    body { min-height: 100vh; padding: 1.5rem 1rem 3rem; }
+    .demo-shell { max-width: 900px; margin: 0 auto; }
+    .demo-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .demo-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 1.5rem; box-shadow: var(--shadow-lg); }
+    .sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+    .sample-tile { padding: 0.85rem; border-radius: var(--radius-lg); background: var(--color-bg); border: 1.5px solid var(--color-border); cursor: pointer; text-align: left; }
+    .sample-tile.active { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-dim); }
+    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .panel-box { padding: 1rem; border-radius: var(--radius-lg); background: var(--color-bg); border: 1px solid var(--color-border); }
+    .conf-row { margin-bottom: 0.55rem; font-size: 0.84rem; }
+    .conf-bar { height: 7px; border-radius: 999px; background: var(--color-border); overflow: hidden; margin-top: 0.25rem; }
+    .conf-fill { height: 100%; background: var(--gradient-primary); }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <nav class="demo-nav">
+      <a href="../project-detail.html?id=marine-debris-ai" class="btn btn-outline" style="padding:0.45rem 0.9rem;font-size:0.85rem;">&larr; Case Study</a>
+      <a href="../projects.html" class="preset-chip">All Projects</a>
+    </nav>
+
+    <main class="demo-card">
+      <span class="project-tag">AI / ML &bull; Python + TensorFlow/Keras + OpenCV</span>
+      <h1 style="font-family:var(--font-display);font-size:1.7rem;font-weight:800;margin-top:0.35rem;">AI-Based Marine Debris Detection Explorer</h1>
+      <p style="font-size:0.9rem;color:var(--color-text-secondary);">Interactive walkthrough of OpenCV preprocessing, CNN classification layers, and confidence distribution across debris classes.</p>
+
+      <h2 style="font-size:1rem;margin-top:1rem;">Select Sample Marine Scene</h2>
+      <div class="sample-grid" id="sample-grid"></div>
+
+      <div class="split-grid">
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+            <h3 style="font-size:0.95rem;">OpenCV Preprocessing View</h3>
+            <button type="button" class="preset-chip" id="toggle-edge-btn">Toggle Edge/Gray Filter</button>
+          </div>
+          <canvas id="cv-canvas" width="320" height="170" style="width:100%;border-radius:var(--radius-md);border:1px solid var(--color-border);background:#0d1b2a;"></canvas>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="font-size:0.95rem;margin-bottom:0.6rem;">Predicted Softmax Confidence</h3>
+          <div id="conf-list"></div>
+          <p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:0.75rem;">Pipeline: OpenCV Resize (128x128) &rarr; Normalize [0,1] &rarr; Conv2D &rarr; MaxPool2D &rarr; Dense Softmax</p>
+        </div>
+      </div>
+
+      <div class="panel-box" style="margin-top:1rem;">
+        <h3 style="font-size:0.95rem;margin-bottom:0.5rem;">Representative CNN Accuracy Trend (Epochs 1–10)</h3>
+        <svg viewBox="0 0 500 110" width="100%" height="110" aria-label="CNN training accuracy trend">
+          <line x1="30" y1="90" x2="480" y2="90" stroke="var(--color-border)"/>
+          <line x1="30" y1="15" x2="30" y2="90" stroke="var(--color-border)"/>
+          <polyline fill="none" stroke="#6366f1" stroke-width="2.5" points="40,78 90,65 140,52 190,42 240,34 290,29 340,25 390,22 440,20"/>
+          <polyline fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" points="40,82 90,70 140,58 190,48 240,40 290,35 340,31 390,29 440,28"/>
+          <text x="330" y="16" fill="#6366f1" font-size="10">Train Accuracy</text>
+          <text x="415" y="16" fill="#10b981" font-size="10">Val Accuracy</text>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/theme.js?v=10"></script>
+  <script>
+    (function () {
+      const samples = [
+        { id: "plastic", title: "PET Plastic Bottle", shape: "bottle", scores: [["Plastic Debris", 92], ["Fishing Net", 4], ["Metal Can", 2], ["Clean Water", 2]] },
+        { id: "net", title: "Discarded Fishing Net", shape: "net", scores: [["Fishing Net", 89], ["Plastic Debris", 7], ["Organic Kelp", 3], ["Clean Water", 1]] },
+        { id: "can", title: "Submerged Metal Can", shape: "can", scores: [["Metal Can", 86], ["Plastic Debris", 9], ["Clean Water", 3], ["Fishing Net", 2]] },
+        { id: "water", title: "Clear Coastal Water", shape: "water", scores: [["Clean Water", 95], ["Plastic Debris", 3], ["Fishing Net", 1], ["Metal Can", 1]] },
+      ];
+
+      let activeIdx = 0;
+      let edgeMode = false;
+
+      function drawCanvas() {
+        const canvas = document.getElementById("cv-canvas");
+        const ctx = canvas.getContext("2d");
+        const s = samples[activeIdx];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, edgeMode ? "#111" : "#0b4f6c");
+        grad.addColorStop(1, edgeMode ? "#262626" : "#06283d");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = edgeMode ? "#4ade80" : "#93c5fd";
+        ctx.lineWidth = edgeMode ? 2.2 : 1.5;
+        ctx.fillStyle = edgeMode ? "rgba(74,222,128,0.12)" : "rgba(255,255,255,0.22)";
+
+        if (s.shape === "bottle") {
+          ctx.fillRect(120, 58, 80, 48);
+          ctx.strokeRect(120, 58, 80, 48);
+          ctx.strokeRect(200, 72, 22, 20);
+        } else if (s.shape === "net") {
+          for (let x = 70; x <= 250; x += 22) {
+            ctx.beginPath(); ctx.moveTo(x, 38); ctx.lineTo(x + 25, 130); ctx.stroke();
+          }
+          for (let y = 48; y <= 125; y += 22) {
+            ctx.beginPath(); ctx.moveTo(65, y); ctx.lineTo(265, y); ctx.stroke();
+          }
+        } else if (s.shape === "can") {
+          ctx.fillRect(118, 52, 84, 62);
+          ctx.strokeRect(118, 52, 84, 62);
+        } else {
+          for (let y = 45; y <= 125; y += 25) {
+            ctx.beginPath();
+            ctx.moveTo(40, y);
+            ctx.quadraticCurveTo(160, y - 10, 280, y);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = "#e5e7eb";
+        ctx.font = "11px monospace";
+        ctx.fillText(edgeMode ? "OpenCV: Grayscale + Canny Contour" : "Input: Normalized 128x128 RGB Tensor", 12, 156);
+      }
+
+      function render() {
+        const grid = document.getElementById("sample-grid");
+        grid.innerHTML = samples
+          .map((s, i) => `
+            <button type="button" class="sample-tile${i === activeIdx ? " active" : ""}" data-idx="${i}">
+              <div style="font-weight:700;color:var(--color-text);font-size:0.9rem;">${s.title}</div>
+              <div style="font-size:0.78rem;color:var(--color-accent);margin-top:0.2rem;">Top: ${s.scores[0][0]} (${s.scores[0][1]}%)</div>
+            </button>
+          `)
+          .join("");
+
+        document.getElementById("conf-list").innerHTML = samples[activeIdx].scores
+          .map(([cls, pct]) => `
+            <div class="conf-row">
+              <div style="display:flex;justify-content:space-between;"><span>${cls}</span><strong>${pct}%</strong></div>
+              <div class="conf-bar"><div class="conf-fill" style="width:${pct}%"></div></div>
+            </div>
+          `)
+          .join("");
+
+        drawCanvas();
+      }
+
+      document.getElementById("sample-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-idx]");
+        if (!btn) return;
+        activeIdx = parseInt(btn.getAttribute("data-idx"), 10);
+        render();
+      });
+
+      document.getElementById("toggle-edge-btn").addEventListener("click", () => {
+        edgeMode = !edgeMode;
+        drawCanvas();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

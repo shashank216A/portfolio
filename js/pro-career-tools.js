@@ -179,7 +179,12 @@
       });
 
       row.querySelector("#download-ics-btn").addEventListener("click", () => {
+        // Schedule next weekday at 11:00 AM IST (05:30 UTC)
         const start = new Date(Date.now() + 86400000);
+        while (start.getUTCDay() === 0 || start.getUTCDay() === 6) {
+          start.setUTCDate(start.getUTCDate() + 1);
+        }
+        start.setUTCHours(5, 30, 0, 0);
         const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
         const end = new Date(start.getTime() + 30 * 60000);
         const ics = [
@@ -189,6 +194,7 @@
           `DTSTART:${fmt(start)}`,
           `DTEND:${fmt(end)}`,
           "SUMMARY:Intro Call with Shashank Bisht",
+          "ORGANIZER;CN=Shashank Bisht:mailto:code.Shashankbisht764764@gmail.com",
           `DESCRIPTION:Portfolio: ${PORTFOLIO_URL} | Email: ${EMAIL_ADDRESS}`,
           "END:VEVENT",
           "END:VCALENDAR",
@@ -329,7 +335,14 @@
       const txt = bd.querySelector("#eu-text");
       const out = bd.querySelector("#eu-out");
       bd.querySelector("#eu-b64").onclick = () => {
-        try { out.textContent = btoa(unescape(encodeURIComponent(txt.value))); } catch { out.textContent = "Error"; }
+        try {
+          const bytes = new TextEncoder().encode(txt.value);
+          let bin = "";
+          bytes.forEach((b) => { bin += String.fromCharCode(b); });
+          out.textContent = btoa(bin);
+        } catch {
+          out.textContent = "Error";
+        }
       };
       bd.querySelector("#eu-sha").onclick = async () => {
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt.value));
@@ -368,6 +381,12 @@
     enhanceHeroTerminal();
     enhanceContactPro();
     injectRecruiterMatcherAndTools();
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("modal") === "resume" || window.location.hash === "#resume") {
+        setTimeout(() => window.PortfolioResume?.open?.(), 250);
+      }
+    } catch {}
   }
 
   if (document.readyState === "loading") {

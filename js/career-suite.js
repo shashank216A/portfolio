@@ -134,8 +134,19 @@
       });
 
       const syllabi = [
-        ["Data Structures & Algorithms", "Relational Database Management (DBMS)", "Operating Systems & Computer Networks", "Full Stack Web Technologies", "Software Engineering & Testing"],
-        ["Programming in C & Java", "Object-Oriented Design", "HTML, CSS & JavaScript", "SQL & Database Fundamentals"],
+        [
+          "Programming in C, C++ & Core Java",
+          "Python Programming & AI/ML Basics",
+          "Data Structures & Algorithms (Linked Lists, Trees, Sorting)",
+          "Database Management Systems (DBMS & MySQL)",
+          "Operating Systems & Computer Networks",
+          "Object-Oriented Programming & Software Testing",
+        ],
+        [
+          "HTML5, CSS3 & Responsive JavaScript",
+          "Problem Solving & Lab Assignments",
+          "DSA Peer Code Reviews & Debugging",
+        ],
       ];
 
       timeline.querySelectorAll(".timeline-content").forEach((content, idx) => {
@@ -265,50 +276,51 @@
     if (!contactSec || document.getElementById("services")) return;
 
     const snippets = {
-      js: `// Debounced Search Filter (Vanilla ES6+)\nfunction debounce(fn, delay = 250) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}`,
-      node: `// Express REST API Health & Error Middleware\napp.get("/api/health", (req, res) => {\n  res.status(200).json({ status: "ok", timestamp: Date.now() });\n});`,
-      sql: `-- Top Active Projects Query (PostgreSQL / MySQL)\nSELECT p.title, COUNT(t.tag_id) AS stack_size\nFROM projects p\nJOIN project_tags t ON p.id = t.project_id\nGROUP BY p.id\nORDER BY stack_size DESC;`,
+      js: `// Weather API Async Helper (Open-Meteo + Error Handling)\nasync function fetchCityTemp(lat = 29.22, lon = 79.51) {\n  const url = \`https://api.open-meteo.com/v1/forecast?latitude=\${lat}&longitude=\${lon}&current_weather=true\`;\n  const res = await fetch(url);\n  if (!res.ok) throw new Error("Weather service unavailable");\n  const { current_weather } = await res.json();\n  return \`Haldwani: \${current_weather.temperature}°C | Wind: \${current_weather.windspeed} km/h\`;\n}`,
+      cpp: `// C++ Singly Linked List Ticket Node (O(1) Insert)\nstruct TicketNode {\n  int seatNo;\n  std::string passenger;\n  TicketNode* next;\n};\nvoid bookSeat(TicketNode*& head, int seat, const std::string& name) {\n  head = new TicketNode{seat, name, head};\n}`,
+      python: `# Phishing Email Classifier Pipeline (Python + scikit-learn)\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\n\nvec = TfidfVectorizer(stop_words="english", max_features=3000)\nX = vec.fit_transform(email_bodies)\nmodel = LogisticRegression().fit(X, labels)`,
+      sql: `-- Normalized Ticket Booking Summary Query (MySQL)\nSELECT p.full_name, t.seat_no, t.status, t.booked_at\nFROM passengers p\nJOIN tickets t ON p.passenger_id = t.passenger_id\nWHERE t.status = 'CONFIRMED'\nORDER BY t.booked_at DESC;`,
     };
 
     const devNotes = [
       {
-        title: "Structuring Modular Vanilla JavaScript Without a Bundler",
-        readTime: "3 min read",
-        date: "2026",
-        summary: "How IIFE modules and custom events keep multi-page static portfolios fast and clean.",
-        body: "Breaking features into small, focused IIFE scripts (theme, navigation, GitHub API, projects, enhancements) keeps code maintainable with zero build step. Communicating via CustomEvents prevents tight coupling between async data fetching and UI rendering.",
-      },
-      {
-        title: "Designing Clean REST APIs for Student & Full Stack Apps",
+        title: "CNN Marine Debris Classification with TensorFlow & OpenCV",
         readTime: "4 min read",
         date: "2026",
-        summary: "Consistent HTTP status codes, input validation, and clear JSON error envelopes.",
-        body: "Always validate request payloads at the boundary, return predictable JSON structures ({ error, message, data }), and use parameterized SQL queries to prevent injection vulnerabilities.",
+        summary: "Preprocessing coastal debris imagery with OpenCV resizing, normalization, and convolutional layers in Keras.",
+        body: "When building our AI-Based Marine Debris Detection project, consistent image preprocessing made a measurable difference. Resizing images to uniform dimensions, normalizing pixel tensors [0,1], and applying Keras Conv2D + MaxPooling2D layers allowed clean separation across plastic bottles, netting, and organic matter.",
       },
       {
-        title: "Accessible Forms: Avoiding Premature :invalid Red Borders",
-        readTime: "2 min read",
+        title: "Managing Ticket Bookings in C++ Using Linked Lists & fstream",
+        readTime: "3 min read",
+        date: "2025",
+        summary: "Dynamic node allocation, O(n) cancellation without dangling pointers, and persisting records to disk.",
+        body: "Unlike fixed arrays, singly linked lists allocate ticket nodes dynamically as bookings grow and reclaim memory immediately upon cancellation. Writing serialized passenger records via std::fstream ensures bookings survive restarts cleanly.",
+      },
+      {
+        title: "Detecting Phishing Emails with TF-IDF & Automated Alerts",
+        readTime: "3 min read",
         date: "2026",
-        summary: "Why CSS :invalid hurts UX on empty required inputs and how explicit error states fix it.",
-        body: "Using raw :invalid highlights required fields red before a user even interacts. Toggling an explicit .input-error class with aria-invalid on submit gives clean visual feedback and better screen-reader support.",
+        summary: "Combining lexical URL inspection and scikit-learn classification with safe SMTP notification workflows.",
+        body: "Phishing messages frequently combine urgency triggers, mismatched sender domains, and obfuscated links. Vectorizing subject + body tokens with TF-IDF and pairing a trained scikit-learn classifier with automated email alerts prioritizes high recall while storing credentials safely outside code.",
       },
     ];
 
     const reviews = [
       {
-        quote: "Clean code structure, thoughtful accessibility details, and responsive UI across every breakpoint.",
-        author: "Portfolio Architecture Review",
-        role: "Full Stack Standards",
+        quote: "Conducted DSA code reviews and debugging sessions with peers, breaking down linked lists, recursion, and C++ pointer edge cases.",
+        author: "Peer Mentorship & DSA Help",
+        role: "Graphic Era Hill University (BCA 2023–2026)",
       },
       {
-        quote: "Strong grasp of JavaScript DOM fundamentals, async API integration, and practical database modeling.",
-        author: "MCA Project Evaluation",
-        role: "Academic Coursework Focus",
+        quote: "Built end-to-end academic & team projects spanning AI Marine Debris Detection (CNN/OpenCV), Phishing Alert ML, and C++ File-Backed Systems.",
+        author: "4 Core Technical Projects Shipped",
+        role: "Web • C++ Systems • Python AI/ML",
       },
       {
-        quote: "Reliable problem-solver who iterates quickly and prioritizes maintainable, bug-free user experiences.",
-        author: "Developer Peer Feedback",
-        role: "Collaborative Builds",
+        quote: "Active participant in University Coding Club contests, technical seminars, mock interviews, and group discussions.",
+        author: "Campus Technical Activities",
+        role: "Coding Contests & Teamwork",
       },
     ];
 
@@ -346,12 +358,17 @@
             <div class="playground-header">
               <div class="playground-tabs">
                 <button type="button" class="skills-filter-btn active" data-snip="js">JavaScript</button>
-                <button type="button" class="skills-filter-btn" data-snip="node">Node.js</button>
-                <button type="button" class="skills-filter-btn" data-snip="sql">SQL</button>
+                <button type="button" class="skills-filter-btn" data-snip="cpp">C++</button>
+                <button type="button" class="skills-filter-btn" data-snip="python">Python AI/ML</button>
+                <button type="button" class="skills-filter-btn" data-snip="sql">MySQL</button>
               </div>
-              <button type="button" class="preset-chip" id="copy-playground-btn">Copy Snippet</button>
+              <div style="display:flex;gap:0.4rem;">
+                <button type="button" class="preset-chip" id="run-playground-btn">Run Demo</button>
+                <button type="button" class="preset-chip" id="copy-playground-btn">Copy Snippet</button>
+              </div>
             </div>
             <pre class="playground-pre" id="playground-code"></pre>
+            <div id="playground-output" style="display:none;padding:0.75rem 1.25rem;border-top:var(--border-width) solid var(--color-border);font-family:ui-monospace,monospace;font-size:0.82rem;color:var(--color-accent);background:var(--color-surface);"></div>
           </div>
         </div>
       </section>
@@ -446,6 +463,7 @@
 
     // Wire Code Playground
     const codeEl = wrapper.querySelector("#playground-code");
+    const runOut = wrapper.querySelector("#playground-output");
     let currentSnip = "js";
     codeEl.textContent = snippets.js;
     wrapper.querySelectorAll("[data-snip]").forEach((btn) => {
@@ -454,7 +472,20 @@
         btn.classList.add("active");
         currentSnip = btn.getAttribute("data-snip");
         codeEl.textContent = snippets[currentSnip];
+        if (runOut) runOut.style.display = "none";
       });
+    });
+    wrapper.querySelector("#run-playground-btn")?.addEventListener("click", () => {
+      const sampleOutputs = {
+        js: "Output: Haldwani: 22.4°C | Wind: 6.8 km/h (Live Weather App -> demos/weather.html)",
+        cpp: "Output: Linked List: [Seat 104 | Shashank] -> [Seat 101 | Aarav] -> NULL (Demo -> demos/ticket-booking.html)",
+        python: "Output: Classification: Phishing Alert Triggered (94.2% risk score -> demos/phishing-detector.html)",
+        sql: "Output: 3 confirmed rows returned sorted by booked_at DESC (0.8 ms)",
+      };
+      if (runOut) {
+        runOut.style.display = "block";
+        runOut.textContent = sampleOutputs[currentSnip] || "Simulated run complete.";
+      }
     });
     wrapper.querySelector("#copy-playground-btn")?.addEventListener("click", async () => {
       await navigator.clipboard.writeText(snippets[currentSnip]).catch(() => {});

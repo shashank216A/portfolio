@@ -621,6 +621,10 @@ mark.search-hl {
   }
   .quick-dock,
   .scroll-pct-pill,
+  .chatbot-launcher,
+  .chatbot-window,
+  .milestone-banner,
+  .mobile-sticky-cta,
   .portfolio-modal-backdrop:not(.open) {
     display: none !important;
   }

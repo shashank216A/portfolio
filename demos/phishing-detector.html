@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Phishing Email Detection Tester | Shashank Bisht</title>
+  <link rel="stylesheet" href="../css/style.css?v=10" />
+  <style>
+    body { min-height: 100vh; padding: 1.5rem 1rem 3rem; }
+    .demo-shell { max-width: 860px; margin: 0 auto; }
+    .demo-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .demo-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 1.5rem; box-shadow: var(--shadow-lg); }
+    .result-box { padding: 1.1rem; border-radius: var(--radius-lg); border: 1px solid var(--color-border); background: var(--color-bg); margin-top: 1rem; }
+    .verdict-pill { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px; font-weight: 700; font-size: 0.82rem; margin-bottom: 0.6rem; }
+    .verdict-danger { background: rgba(239, 68, 68, 0.16); color: var(--color-error); }
+    .verdict-safe { background: rgba(34, 197, 94, 0.16); color: var(--color-success); }
+    .verdict-warn { background: rgba(245, 158, 11, 0.16); color: var(--color-warning); }
+    .smtp-preview { margin-top: 0.85rem; padding: 0.85rem; border-radius: var(--radius-md); border-left: 3px solid var(--color-accent); background: var(--color-surface); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <nav class="demo-nav">
+      <a href="../project-detail.html?id=phishing-detection-ai" class="btn btn-outline" style="padding:0.45rem 0.9rem;font-size:0.85rem;">&larr; Case Study</a>
+      <a href="../projects.html" class="preset-chip">All Projects</a>
+    </nav>
+
+    <main class="demo-card">
+      <span class="project-tag">AI / ML &bull; Python + scikit-learn + Email Alerts</span>
+      <h1 style="font-family:var(--font-display);font-size:1.7rem;font-weight:800;margin-top:0.35rem;">AI-Powered Phishing Email Analyzer</h1>
+      <p style="font-size:0.9rem;color:var(--color-text-secondary);">Client-side lexical &amp; URL signal inspection demonstrating TF-IDF phishing features and automated email alert generation.</p>
+
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin:1rem 0 0.75rem;">
+        <button type="button" class="preset-chip" data-sample="phish1">Sample: Urgent Bank Alert</button>
+        <button type="button" class="preset-chip" data-sample="phish2">Sample: Lottery / IP Link</button>
+        <button type="button" class="preset-chip" data-sample="safe">Sample: Normal Academic Note</button>
+      </div>
+
+      <textarea id="email-text" class="form-textarea" rows="5" placeholder="Paste email subject + body to inspect phishing signals..."></textarea>
+      <div style="margin-top:0.75rem;display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="scan-btn" style="padding:0.6rem 1.25rem;">Analyze Email</button>
+      </div>
+
+      <section class="result-box" id="scan-result" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script src="../js/theme.js?v=10"></script>
+  <script>
+    (function () {
+      const samples = {
+        phish1: "URGENT: Your bank account has been suspended! Verify your password and OTP immediately at http://secure-login-verify-bank.xyz/confirm within 24 hours.",
+        phish2: "Congratulations winner! Claim your prize transfer now by clicking http://192.168.12.4/claim?gift=free-reward and updating billing details.",
+        safe: "Hi Shashank, Reminder for tomorrow's DSA peer review session at 11:00 AM in Computer Lab 2. Bring your C++ linked list notes.",
+      };
+
+      const triggers = [
+        { rx: /\b(urgent|immediately|suspended|locked|action required|24 hours)\b/gi, label: "Urgency / Fear Trigger", weight: 24 },
+        { rx: /\b(verify|password|otp|pin|bank account|billing|credentials)\b/gi, label: "Credential Harvesting Keyword", weight: 28 },
+        { rx: /https?:\/\/\d+\.\d+\.\d+\.\d+/gi, label: "Raw IP Address URL", weight: 32 },
+        { rx: /https?:\/\/[^\s]*\.(xyz|top|tk|click|verify)[^\s]*/gi, label: "Suspicious Domain TLD", weight: 28 },
+        { rx: /\b(congratulations|winner|prize|claim now|free reward)\b/gi, label: "Reward Lure Phrase", weight: 22 },
+      ];
+
+      function scan(text) {
+        let score = 0;
+        const hits = [];
+        triggers.forEach((t) => {
+          const m = text.match(t.rx);
+          if (m && m.length) {
+            score += t.weight;
+            hits.push(`${t.label}: "${m.slice(0, 2).join('", "')}"`);
+          }
+        });
+        if ((text.match(/!/g) || []).length >= 2) {
+          score += 10;
+          hits.push("Multiple exclamation marks");
+        }
+        score = Math.min(99, Math.max(4, score));
+
+        const verdictClass = score >= 60 ? "verdict-danger" : score >= 30 ? "verdict-warn" : "verdict-safe";
+        const verdictLabel = score >= 60 ? `HIGH RISK PHISHING (${score}%)` : score >= 30 ? `SUSPICIOUS (${score}%)` : `LIKELY SAFE (${score}% risk)`;
+
+        document.getElementById("scan-result").innerHTML = `
+          <span class="verdict-pill ${verdictClass}">${verdictLabel}</span>
+          <div style="font-size:0.88rem;color:var(--color-text-secondary);">
+            <strong>Detected Signals (${hits.length}):</strong>
+            <ul style="margin-top:0.35rem;padding-left:1.2rem;list-style:disc;">
+              ${hits.length ? hits.map((h) => `<li>${h}</li>`).join("") : "<li>No suspicious lexical or URL signals found.</li>"}
+            </ul>
+          </div>
+          ${score >= 60 ? `
+            <div class="smtp-preview">
+              <strong>Automated Alert Preview (SMTP Pipeline):</strong><br/>
+              To: security-admin@example.com | Subject: [ALERT] High-Risk Phishing Email Blocked (${score}% score)
+            </div>
+          ` : ""}
+        `;
+      }
+
+      document.querySelectorAll("[data-sample]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = samples[btn.getAttribute("data-sample")] || "";
+          document.getElementById("email-text").value = val;
+          scan(val);
+        });
+      });
+
+      document.getElementById("scan-btn").addEventListener("click", () => {
+        scan(document.getElementById("email-text").value);
+      });
+
+      document.getElementById("email-text").value = samples.phish1;
+      scan(samples.phish1);
+    })();
+  </script>
+</body>
+</html>

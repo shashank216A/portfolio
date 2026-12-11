@@ -627,6 +627,9 @@ html[data-outlines="true"] * { outline: 1px solid rgba(99, 102, 241, 0.25) !impo
 }
 
 @media (max-width: 768px) {
+  .tech-orbit-ring {
+    inset: -10px;
+  }
   .chatbot-launcher {
     bottom: 4.1rem;
     right: 0.9rem;
@@ -637,5 +640,14 @@ html[data-outlines="true"] * { outline: 1px solid rgba(99, 102, 241, 0.25) !impo
     right: 0.75rem;
     bottom: 7.5rem;
     width: calc(100vw - 1.5rem);
+  }
+}
+
+@media print {
+  .chatbot-launcher,
+  .chatbot-window,
+  .milestone-banner,
+  .mobile-sticky-cta {
+    display: none !important;
   }
 }

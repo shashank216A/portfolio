@@ -1,4 +1,4 @@
-const CACHE_NAME = "shashank-portfolio-v6";
+const CACHE_NAME = "shashank-portfolio-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,14 +10,20 @@ const CORE_ASSETS = [
   "./404.html",
   "./offline.html",
   "./thank-you.html",
+  "./demos/weather.html",
+  "./demos/ticket-booking.html",
+  "./demos/marine-debris.html",
+  "./demos/phishing-detector.html",
   "./manifest.json",
   "./assets/icons/favicon.svg",
   "./assets/images/project-placeholder.svg",
   "./assets/images/og-image.svg",
-  "./css/style.css?v=6",
-  "./css/responsive.css?v=6",
-  "./css/features-suite.css?v=6",
-  "./css/pro-suite.css?v=6"
+  "./css/style.css?v=10",
+  "./css/responsive.css?v=10",
+  "./css/features-suite.css?v=10",
+  "./css/pro-suite.css?v=10",
+  "./js/qr.js?v=10",
+  "./js/stars.js?v=10"
 ];
 
 self.addEventListener("install", (event) => {

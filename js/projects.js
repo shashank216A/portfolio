@@ -20,7 +20,7 @@
       imagePlaceholder: "Real-time Weather Forecast UI",
       tech: ["HTML5", "CSS3", "JavaScript", "Weather API"],
       github: "#",
-      live: "#",
+      live: "demos/weather.html",
       updatedAt: "2026-03-01T00:00:00Z",
     },
     {
@@ -34,7 +34,7 @@
       imagePlaceholder: "C++ Linked-List Ticket Reservation System",
       tech: ["C++", "Linked Lists", "File Handling", "DSA"],
       github: "#",
-      live: "#",
+      live: "demos/ticket-booking.html",
       updatedAt: "2025-11-15T00:00:00Z",
     },
     {
@@ -48,7 +48,7 @@
       imagePlaceholder: "CNN Marine Debris Classification Preview",
       tech: ["Python", "TensorFlow", "Keras", "OpenCV", "CNN"],
       github: "#",
-      live: "#",
+      live: "demos/marine-debris.html",
       updatedAt: "2026-02-10T00:00:00Z",
     },
     {
@@ -62,7 +62,7 @@
       imagePlaceholder: "ML Phishing Detection & Alert Pipeline",
       tech: ["Python", "scikit-learn", "Machine Learning", "Email Alerts"],
       github: "#",
-      live: "#",
+      live: "demos/phishing-detector.html",
       updatedAt: "2026-04-01T00:00:00Z",
     },
     {
@@ -396,15 +396,34 @@
       if (window.PortfolioToast) window.PortfolioToast.show("Live demo URL not configured for this sample.", "info");
       return;
     }
+
+    const isSelfRecursive = /shashank216a\.github\.io\/portfolio\/?$/i.test(project.live.trim());
+    if (isSelfRecursive) {
+      showCustomModal(
+        `Live Preview — ${project.title}`,
+        `<div style="padding:1.25rem;text-align:center;">
+           <p style="color:var(--color-text-secondary);margin-bottom:1rem;">You are currently viewing this live portfolio! Open the deployed URL in a dedicated tab to test cleanly.</p>
+           <a href="${escapeHtml(project.live)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+             <span>Open Live Site</span>
+             <i data-lucide="external-link"></i>
+           </a>
+         </div>`
+      );
+      return;
+    }
+
     showCustomModal(
       `Live Preview — ${project.title}`,
-      `<div class="device-frame-bar">
-         <button type="button" class="skills-filter-btn active" data-dev-w="100%">Desktop</button>
-         <button type="button" class="skills-filter-btn" data-dev-w="768px">Tablet</button>
-         <button type="button" class="skills-filter-btn" data-dev-w="375px">Mobile</button>
+      `<div class="device-frame-bar" style="flex-wrap:wrap;justify-content:space-between;align-items:center;">
+         <div style="display:flex;gap:0.4rem;">
+           <button type="button" class="skills-filter-btn active" data-dev-w="100%">Desktop</button>
+           <button type="button" class="skills-filter-btn" data-dev-w="768px">Tablet</button>
+           <button type="button" class="skills-filter-btn" data-dev-w="375px">Mobile</button>
+         </div>
+         <a href="${escapeHtml(project.live)}" target="_blank" rel="noopener noreferrer" class="preset-chip">Open Fullscreen Demo &nearr;</a>
        </div>
        <div class="device-iframe-wrap" id="device-iframe-wrap" style="width:100%;">
-         <iframe src="${escapeHtml(project.live)}" title="${escapeHtml(project.title)} preview" loading="lazy"></iframe>
+         <iframe src="${escapeHtml(project.live)}" title="${escapeHtml(project.title)} preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
        </div>`,
       (body) => {
         const wrap = body.querySelector("#device-iframe-wrap");
@@ -489,11 +508,21 @@
   const emptyState = document.getElementById("projects-empty");
   const filterBtns = document.querySelectorAll(".filter-btn");
 
+  function updateFilterBadges() {
+    filterBtns.forEach((btn) => {
+      const cat = btn.getAttribute("data-filter");
+      if (!btn.dataset.baseLabel) btn.dataset.baseLabel = btn.textContent.trim();
+      const count = cat === "all" ? projects.length : projects.filter((p) => p.category === cat).length;
+      btn.textContent = `${btn.dataset.baseLabel} (${count})`;
+    });
+  }
+
   function renderProjects(filterArg) {
     if (filterArg !== undefined) currentFilter = filterArg;
     if (!projectsGrid) return;
 
     ensureToolbar();
+    updateFilterBadges();
 
     let list = projects.filter((p) => {
       if (featuredOnly && !p.featured) return false;

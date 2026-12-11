@@ -149,7 +149,7 @@
   }
 
   .education-timeline {
-    padding-left: var(--space-4);
+    padding-left: 0;
   }
 
   .timeline-line {
@@ -157,11 +157,11 @@
   }
 
   .timeline-item {
-    padding-left: var(--space-4);
+    padding-left: 64px;
   }
 
   .timeline-marker {
-    left: calc(50% - 24px);
+    left: 0;
     position: absolute;
   }
 

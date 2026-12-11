@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="description" content="Technical skills of Shashank Bisht — MCA Student and Full Stack Developer. Programming, Frontend, Backend, Database, and Tools." />
+  <meta name="description" content="Technical skills of Shashank Bisht — BCA Graduate from Graphic Era Hill University. Languages, AI/ML, Frontend, Database, CS Fundamentals &amp; Tools." />
   <meta name="author" content="Shashank Bisht" />
-  <meta name="keywords" content="Shashank Bisht, MCA, Full Stack Developer, Skills, Programming, Frontend, Backend, Database, Tools" />
+  <meta name="keywords" content="Shashank Bisht, BCA, Graphic Era Hill University, Software Developer, Skills, Python, C++, JavaScript, MySQL, TensorFlow" />
 
   <!-- Open Graph metadata -->
   <meta property="og:title" content="Skills | Shashank Bisht Portfolio" />
-  <meta property="og:description" content="Technical skills of Shashank Bisht — MCA Student and Full Stack Developer." />
+  <meta property="og:description" content="Technical skills of Shashank Bisht — Languages, AI/ML, Web, Databases &amp; Core CS." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="skills.html" />
+  <meta property="og:url" content="https://shashank216A.github.io/portfolio/skills.html" />
+  <link rel="canonical" href="https://shashank216A.github.io/portfolio/skills.html" />
 
   <meta name="theme-color" content="#6366f1" />
   <link rel="manifest" href="manifest.json" />
@@ -25,10 +26,10 @@
   <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
 
   <title>Skills | Shashank Bisht Portfolio</title>
-  <link rel="stylesheet" href="css/style.css?v=9" />
-  <link rel="stylesheet" href="css/responsive.css?v=9" />
-  <link rel="stylesheet" href="css/features-suite.css?v=9" />
-  <link rel="stylesheet" href="css/pro-suite.css?v=9" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/responsive.css?v=10" />
+  <link rel="stylesheet" href="css/features-suite.css?v=10" />
+  <link rel="stylesheet" href="css/pro-suite.css?v=10" />
 </head>
 <body class="theme-dark" id="top">
   <!-- Skip to content -->
@@ -266,13 +267,6 @@
           </div>
         </div>
 
-        <div class="skills-note reveal">
-          <p><i data-lucide="info" class="note-icon"></i>
-            Skill levels (Beginner / Intermediate / Proficient / Learning) are intentionally honest and editable.
-            Update them in <code>skills.html</code> under the Skills section as you grow.
-          </p>
-        </div>
-
         <div class="page-actions reveal" style="margin-top: var(--space-10); text-align: center;">
           <a href="index.html" class="btn btn-outline">← Back to Home</a>
         </div>
@@ -331,91 +325,23 @@
     </div>
   </footer>
 
-  <script src="js/theme.js?v=9"></script>
-  <script src="js/navigation.js?v=9"></script>
-  <script src="js/main.js?v=9"></script>
-  <script src="js/auth.js?v=9"></script>
-  <script src="js/scroll-progress.js?v=9"></script>
-  <script src="js/page-loader.js?v=9"></script>
-  <script src="js/magnetic-buttons.js?v=9"></script>
-  <script src="js/page-transitions.js?v=9"></script>
-  <script src="js/skills.js?v=9"></script>
-  <script src="js/enhancements.js?v=9"></script>
-  <script src="js/career-suite.js?v=9"></script>
-  <script src="js/suite-ui.js?v=9"></script>
-  <script src="js/pro-hero-nav.js?v=9"></script>
-  <script src="js/pro-projects-gh.js?v=9"></script>
-  <script src="js/pro-career-tools.js?v=9"></script>
-  <script src="js/pro-ux-studio.js?v=9"></script>
-  <script src="js/chatbot.js?v=9"></script>
-  <script>
-    // Generate realistic twinkle stars + shooting stars
-    (function () {
-      const starsContainer = document.getElementById("stars-bg");
-      if (!starsContainer) return;
-
-      starsContainer.innerHTML = "";
-
-      const starCount = 120;
-      const depths = ["depth-1", "depth-2", "depth-3"];
-      const styles = ["slow", "fast"];
-
-      for (let i = 0; i < starCount; i++) {
-        const star = document.createElement("div");
-        star.className = "star " + depths[Math.floor(Math.random() * depths.length)] + " " + styles[Math.floor(Math.random() * styles.length)];
-
-        const x = Math.random() * 100;
-        const y = Math.random() * 100;
-
-        const depth = star.classList.contains("depth-1") ? 1 : star.classList.contains("depth-2") ? 2 : 3;
-        const size = Math.random() * (depth === 1 ? 2.5 : depth === 2 ? 1.8 : 1.2) + 0.5;
-        const opacity = Math.random() * 0.5 + (depth === 1 ? 0.4 : depth === 2 ? 0.3 : 0.2);
-        const glow = depth === 1 ? 8 : depth === 2 ? 5 : 3;
-        const duration = Math.random() * (depth === 1 ? 6 : depth === 2 ? 5 : 4) + 3;
-        const delay = Math.random() * 8;
-        const scale = Math.random() * 0.5 + 0.7;
-        const peakScale = scale + Math.random() * 0.3 + 0.1;
-
-        star.style.left = x + "%";
-        star.style.top = y + "%";
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-        star.style.opacity = opacity;
-        star.style.setProperty("--duration", duration + "s");
-        star.style.setProperty("--delay", delay + "s");
-        star.style.setProperty("--opacity", opacity);
-        star.style.setProperty("--peak-opacity", Math.min(opacity + 0.4, 1));
-        star.style.setProperty("--scale", scale);
-        star.style.setProperty("--peak-scale", peakScale);
-        star.style.setProperty("--glow", glow + "px");
-
-        starsContainer.appendChild(star);
-      }
-
-      const shootingCount = 3;
-      for (let i = 0; i < shootingCount; i++) {
-        const shooting = document.createElement("div");
-        shooting.className = "shooting-star";
-
-        const startX = Math.random() * 100;
-        const startY = Math.random() * 40;
-        const endX = startX + (Math.random() * 300 + 100);
-        const endY = startY + (Math.random() * 200 + 100);
-        const duration = Math.random() * 3 + 2;
-        const delay = Math.random() * 15;
-
-        shooting.style.left = startX + "vw";
-        shooting.style.top = startY + "vh";
-        shooting.style.setProperty("--start-x", startX + "vw");
-        shooting.style.setProperty("--start-y", startY + "vh");
-        shooting.style.setProperty("--end-x", endX + "vw");
-        shooting.style.setProperty("--end-y", endY + "vh");
-        shooting.style.setProperty("--shoot-duration", duration + "s");
-        shooting.style.setProperty("--shoot-delay", delay + "s");
-
-        starsContainer.appendChild(shooting);
-      }
-    })();
-  </script>
+  <script src="js/theme.js?v=10"></script>
+  <script src="js/navigation.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/auth.js?v=10"></script>
+  <script src="js/scroll-progress.js?v=10"></script>
+  <script src="js/page-loader.js?v=10"></script>
+  <script src="js/magnetic-buttons.js?v=10"></script>
+  <script src="js/page-transitions.js?v=10"></script>
+  <script src="js/skills.js?v=10"></script>
+  <script src="js/enhancements.js?v=10"></script>
+  <script src="js/career-suite.js?v=10"></script>
+  <script src="js/suite-ui.js?v=10"></script>
+  <script src="js/stars.js?v=10"></script>
+  <script src="js/pro-hero-nav.js?v=10"></script>
+  <script src="js/pro-projects-gh.js?v=10"></script>
+  <script src="js/pro-career-tools.js?v=10"></script>
+  <script src="js/pro-ux-studio.js?v=10"></script>
+  <script src="js/chatbot.js?v=10"></script>
 </body>
 </html>

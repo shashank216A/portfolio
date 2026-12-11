@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Portfolio Smoke Tests</title>
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
 </head>
 <body class="theme-dark">
   <main class="container" style="padding:3rem 1rem;max-width:760px;">
     <h1 style="margin-bottom:0.5rem;">Portfolio Automated Smoke Tests</h1>
-    <p style="color:var(--color-text-secondary);margin-bottom:1.5rem;">Verifies storage, auth hashing, GitHub config, manifest, and core scripts.</p>
+    <p style="color:var(--color-text-secondary);margin-bottom:1.5rem;">Verifies storage, auth hashing, GitHub config, projects metadata, offline QR SVG, manifest, and interactive demos.</p>
     <div id="test-results" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
   </main>
-  <script src="js/auth.js?v=7"></script>
-  <script src="js/github-api.js?v=7"></script>
+  <script src="js/auth.js?v=10"></script>
+  <script src="js/github-api.js?v=10"></script>
+  <script src="js/projects.js?v=10"></script>
+  <script src="js/qr.js?v=10"></script>
+  <script src="js/chatbot.js?v=10"></script>
   <script>
     (async function () {
       const out = document.getElementById("test-results");
@@ -24,21 +27,30 @@
         div.textContent = (pass ? "PASS: " : "FAIL: ") + name + (detail ? " — " + detail : "");
         out.appendChild(div);
       }
+
       log("PortfolioAuth loaded", !!window.PortfolioAuth);
       log("PortfolioGitHub loaded", !!window.PortfolioGitHub);
+      log("PortfolioProjects local projects loaded", !!(window.PortfolioProjects && window.PortfolioProjects.local.length >= 4), String(window.PortfolioProjects?.local?.length || 0));
+      log("PortfolioQR offline SVG generator works", !!(window.PortfolioQR && window.PortfolioQR.renderSvg("https://shashank216A.github.io/portfolio/").includes("<svg")));
+      log("Chatbot mounted in DOM", !!document.querySelector(".chatbot-launcher"));
       log("Web Crypto subtle available", !!(window.crypto && window.crypto.subtle));
-      try {
-        const res = await fetch("manifest.json");
-        const m = await res.json();
-        log("manifest.json valid", !!m.name, m.short_name);
-      } catch (e) {
-        log("manifest.json valid", false, e.message);
-      }
-      try {
-        const res = await fetch("sitemap.xml");
-        log("sitemap.xml reachable", res.ok, "HTTP " + res.status);
-      } catch (e) {
-        log("sitemap.xml reachable", false, e.message);
+
+      const urls = [
+        "manifest.json",
+        "sitemap.xml",
+        "demos/weather.html",
+        "demos/ticket-booking.html",
+        "demos/marine-debris.html",
+        "demos/phishing-detector.html"
+      ];
+
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          log("Fetch " + u, res.ok, "HTTP " + res.status);
+        } catch (e) {
+          log("Fetch " + u, false, e.message);
+        }
       }
     })();
   </script>

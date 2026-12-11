@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Ticket Booking Simulator (C++ Linked List) | Shashank Bisht</title>
+  <link rel="stylesheet" href="../css/style.css?v=10" />
+  <style>
+    body { min-height: 100vh; padding: 1.5rem 1rem 3rem; }
+    .demo-shell { max-width: 900px; margin: 0 auto; }
+    .demo-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .demo-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 1.5rem; box-shadow: var(--shadow-lg); }
+    .ops-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .panel-box { padding: 1rem; border-radius: var(--radius-lg); background: var(--color-bg); border: 1px solid var(--color-border); }
+    .ll-track { display: flex; align-items: center; gap: 0.45rem; overflow-x: auto; padding: 1rem; border-radius: var(--radius-lg); background: var(--color-bg); border: 1px solid var(--color-border); margin-top: 0.75rem; }
+    .ll-node { min-width: 150px; padding: 0.65rem 0.8rem; border-radius: var(--radius-md); background: var(--color-surface); border: 1.5px solid var(--color-accent); font-size: 0.8rem; flex-shrink: 0; }
+    .ll-node.highlight { box-shadow: 0 0 0 3px var(--color-accent-glow); }
+    .ll-arrow { font-family: ui-monospace, monospace; font-weight: 800; color: var(--color-accent); flex-shrink: 0; }
+    .log-box { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: var(--radius-md); background: #0c0c10; color: #4ade80; font-family: ui-monospace, monospace; font-size: 0.8rem; max-height: 140px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <div class="demo-shell">
+    <nav class="demo-nav">
+      <a href="../project-detail.html?id=online-ticket-booking" class="btn btn-outline" style="padding:0.45rem 0.9rem;font-size:0.85rem;">&larr; Case Study</a>
+      <a href="../projects.html" class="preset-chip">All Projects</a>
+    </nav>
+
+    <main class="demo-card">
+      <span class="project-tag">C++ Systems &bull; Linked List + File I/O</span>
+      <h1 style="font-family:var(--font-display);font-size:1.7rem;font-weight:800;margin-top:0.35rem;">Online Ticket Booking System Simulator</h1>
+      <p style="font-size:0.9rem;color:var(--color-text-secondary);">Interactive visual simulation of dynamic C++ Linked List ticket allocation (O(1) insert, O(n) cancel/search) and file persistence.</p>
+
+      <div class="ops-grid">
+        <form class="panel-box" id="book-form">
+          <h2 style="font-size:0.98rem;margin-bottom:0.6rem;">1. Book Ticket</h2>
+          <input id="p-name" class="form-input" placeholder="Passenger name" required style="margin-bottom:0.5rem;" />
+          <input id="p-route" class="form-input" placeholder="Route (e.g. Haldwani -> Delhi)" required style="margin-bottom:0.5rem;" />
+          <input id="p-seat" type="number" min="1" max="99" class="form-input" placeholder="Seat # (1–99)" required style="margin-bottom:0.6rem;" />
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:0.55rem;">Book Node &rarr;</button>
+        </form>
+
+        <div class="panel-box">
+          <h2 style="font-size:0.98rem;margin-bottom:0.6rem;">2. Search / Cancel Passenger</h2>
+          <input id="q-seat" type="number" class="form-input" placeholder="Enter Seat # to search/cancel" style="margin-bottom:0.6rem;" />
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="search-btn" style="flex:1;padding:0.5rem;">Search O(n)</button>
+            <button type="button" class="btn btn-outline" id="cancel-btn" style="flex:1;padding:0.5rem;">Cancel Seat</button>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem;">
+            <button type="button" class="preset-chip" id="export-file-btn">Export tickets.txt</button>
+            <button type="button" class="preset-chip" id="reset-demo-btn">Reset Sample</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.95rem;margin-top:0.5rem;">Live Singly Linked List Memory Chain</h3>
+      <div class="ll-track" id="ll-track"></div>
+      <div class="log-box" id="cpp-log">[fstream] Loaded bookings from browser file storage.</div>
+    </main>
+  </div>
+
+  <script src="../js/theme.js?v=10"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "sb_cpp_ticket_ll_v1";
+      const defaults = [
+        { pnr: "PNR-104", seat: 14, name: "Aarav Rawat", route: "Haldwani -> Delhi" },
+        { pnr: "PNR-105", seat: 21, name: "Priya Joshi", route: "Nainital -> Noida" },
+      ];
+
+      function load() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (Array.isArray(s)) return s;
+        } catch {}
+        return [...defaults];
+      }
+
+      let nodes = load();
+      let foundSeat = null;
+
+      function log(msg) {
+        const box = document.getElementById("cpp-log");
+        box.innerHTML = `<div>&gt; ${msg}</div>` + box.innerHTML;
+      }
+
+      function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nodes));
+      }
+
+      function render() {
+        const track = document.getElementById("ll-track");
+        if (!nodes.length) {
+          track.innerHTML = `<span class="ll-arrow">head -&gt; NULL (Empty List)</span>`;
+          return;
+        }
+        track.innerHTML =
+          `<span class="ll-arrow">head -&gt;</span>` +
+          nodes
+            .map(
+              (n) => `
+              <div class="ll-node${foundSeat === n.seat ? " highlight" : ""}">
+                <div style="font-weight:700;color:var(--color-accent);">Seat #${n.seat} (${n.pnr})</div>
+                <div>${n.name}</div>
+                <div style="color:var(--color-text-muted);font-size:0.74rem;">${n.route}</div>
+              </div>
+              <span class="ll-arrow">-&gt;</span>
+            `
+            )
+            .join("") +
+          `<span class="ll-arrow">NULL</span>`;
+      }
+
+      document.getElementById("book-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("p-name").value.trim();
+        const route = document.getElementById("p-route").value.trim();
+        const seat = parseInt(document.getElementById("p-seat").value, 10);
+        if (nodes.some((n) => n.seat === seat)) {
+          log(`Error: Seat #${seat} already booked! Prevented duplicate allocation.`);
+          return;
+        }
+        const pnr = "PNR-" + (100 + Math.floor(Math.random() * 900));
+        nodes.unshift({ pnr, seat, name, route });
+        foundSeat = seat;
+        save();
+        render();
+        log(`Booked head = new Node(${seat}, "${name}") [O(1) insert] & synced to fstream.`);
+        e.target.reset();
+      });
+
+      document.getElementById("search-btn").addEventListener("click", () => {
+        const seat = parseInt(document.getElementById("q-seat").value, 10);
+        const idx = nodes.findIndex((n) => n.seat === seat);
+        foundSeat = idx >= 0 ? seat : null;
+        render();
+        log(idx >= 0 ? `Found Seat #${seat} (${nodes[idx].name}) after traversing ${idx + 1} node(s).` : `Seat #${seat} not found in linked list.`);
+      });
+
+      document.getElementById("cancel-btn").addEventListener("click", () => {
+        const seat = parseInt(document.getElementById("q-seat").value, 10);
+        const idx = nodes.findIndex((n) => n.seat === seat);
+        if (idx < 0) {
+          log(`Cancel failed: Seat #${seat} not found.`);
+          return;
+        }
+        const [removed] = nodes.splice(idx, 1);
+        foundSeat = null;
+        save();
+        render();
+        log(`Deleted Node(${removed.seat}) & freed memory safely; updated ticket records.`);
+      });
+
+      document.getElementById("export-file-btn").addEventListener("click", () => {
+        const txt = nodes.map((n) => `${n.pnr} | Seat ${n.seat} | ${n.name} | ${n.route}`).join("\n");
+        const blob = new Blob([txt || "No bookings"], { type: "text/plain" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "tickets.txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        log("Exported serialized records to tickets.txt");
+      });
+
+      document.getElementById("reset-demo-btn").addEventListener("click", () => {
+        nodes = [...defaults];
+        foundSeat = null;
+        save();
+        render();
+        log("Reset linked list to sample records.");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

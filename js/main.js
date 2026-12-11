@@ -17,6 +17,24 @@
   const btnLoading = document.querySelector(".btn-loading");
   let lastSubmitTime = 0;
 
+  function fallbackCopy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => execCopy(text));
+    }
+    return Promise.resolve(execCopy(text));
+  }
+
+  function execCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch {}
+    ta.remove();
+  }
+
   // ---------- Confetti Celebration (#41) ----------
   function launchConfetti() {
     if (document.documentElement.getAttribute("data-reduce-motion") === "true") return;
@@ -143,6 +161,14 @@
 
   // ---------- Contact Form Submission, Drafts & Offline Queue ----------
   if (contactForm) {
+    // Pre-fill subject if passed via ?subject=...
+    try {
+      const subParam = new URLSearchParams(window.location.search).get("subject");
+      if (subParam && contactForm.elements["subject"] && !contactForm.elements["subject"].value) {
+        contactForm.elements["subject"].value = subParam;
+      }
+    } catch {}
+
     // Restore draft (#33)
     try {
       const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
@@ -173,30 +199,45 @@
       const endpoint =
         contactForm.getAttribute("action") || `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
 
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          subject: payload.subject,
-          message:
-            payload.message +
-            (payload.jobUrl ? `\n\nJob Link: ${payload.jobUrl}` : "") +
-            (payload.source ? `\nFound via: ${payload.source}` : "") +
-            (payload.brief ? `\nProject Brief: ${payload.brief}` : ""),
-          _subject: `Portfolio Contact: ${payload.subject}`,
-          _replyto: payload.email,
-          _template: "table",
-        }),
-      });
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success === "false" || data.success === false) {
-        const msg = (data && data.message) || "Could not send via form service.";
-        const err = new Error(msg);
-        err.isActivation = /activat/i.test(msg);
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          signal: controller ? controller.signal : undefined,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            subject: payload.subject,
+            message:
+              payload.message +
+              (payload.jobUrl ? `\n\nJob Link: ${payload.jobUrl}` : "") +
+              (payload.source ? `\nFound via: ${payload.source}` : "") +
+              (payload.brief ? `\nProject Brief: ${payload.brief}` : ""),
+            _subject: `Portfolio Contact: ${payload.subject}`,
+            _replyto: payload.email,
+            _template: "table",
+          }),
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === "false" || data.success === false) {
+          const msg = (data && data.message) || "Could not send via form service.";
+          const err = new Error(msg);
+          err.isActivation = /activat/i.test(msg);
+          throw err;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          const timeoutErr = new Error("Form service timed out.");
+          timeoutErr.isTimeout = true;
+          throw timeoutErr;
+        }
         throw err;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
 
@@ -276,6 +317,13 @@
           showFormMessage(
             `One-time setup needed: check <strong>${RECIPIENT_EMAIL}</strong> (and Spam folder) and click <strong>"Activate Form"</strong>, then send again. ` +
               `<a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;font-weight:600;">Or click here to send via your email app</a>.`,
+            "error",
+            true
+          );
+        } else if (err && err.isTimeout) {
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(RECIPIENT_EMAIL)}&su=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(`From: ${payload.name} (${payload.email})\n\n${payload.message}`)}`;
+          showFormMessage(
+            `Form service is taking longer than expected. <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:600;">Send directly in Gmail</a> or <a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;font-weight:600;">use your email app</a>.`,
             "error",
             true
           );
@@ -388,7 +436,7 @@
       copyBtn.addEventListener("click", async function () {
         const label = this.querySelector("span");
         try {
-          await navigator.clipboard.writeText(RECIPIENT_EMAIL);
+          await fallbackCopy(RECIPIENT_EMAIL);
           if (label) label.textContent = "Copied!";
           if (window.PortfolioToast) window.PortfolioToast.show("Email copied: " + RECIPIENT_EMAIL, "success");
           setTimeout(() => {
@@ -423,9 +471,12 @@
       if (window.PortfolioToast) window.PortfolioToast.show("Contact card (.vcf) downloaded!", "success");
     });
 
-    // QR Code Share Popup (#31)
+    // QR Code Share Popup — Offline SVG QR (#31)
     document.getElementById("qr-share-btn")?.addEventListener("click", () => {
       let modal = document.getElementById("qr-modal-backdrop");
+      const qrSvg = window.PortfolioQR
+        ? window.PortfolioQR.renderSvg(PORTFOLIO_URL, 210)
+        : `<div style="padding:1.25rem;border:1px solid var(--color-border);border-radius:12px;margin:0 auto 1rem;"><code>${PORTFOLIO_URL}</code></div>`;
       if (!modal) {
         modal = document.createElement("div");
         modal.className = "portfolio-modal-backdrop";
@@ -436,7 +487,7 @@
               <h2 class="modal-title">Scan Portfolio QR</h2>
               <button type="button" class="modal-close-btn" data-close-qr aria-label="Close QR modal"><i data-lucide="x"></i></button>
             </div>
-            <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=${encodeURIComponent(PORTFOLIO_URL)}" alt="Portfolio QR Code" style="width:210px;height:210px;border-radius:12px;border:1px solid var(--color-border);margin:0 auto 1rem;background:#fff;padding:8px;" />
+            <div id="qr-svg-wrap">${qrSvg}</div>
             <p style="font-size:0.84rem;color:var(--color-text-secondary);margin-bottom:0.8rem;">${PORTFOLIO_URL}</p>
             <button type="button" class="btn btn-primary" id="qr-copy-url-btn">Copy Portfolio URL</button>
           </div>
@@ -446,10 +497,13 @@
           if (e.target === modal || e.target.closest("[data-close-qr]")) modal.classList.remove("open");
         });
         modal.querySelector("#qr-copy-url-btn").addEventListener("click", async () => {
-          await navigator.clipboard.writeText(PORTFOLIO_URL).catch(() => {});
+          await fallbackCopy(PORTFOLIO_URL);
           if (window.PortfolioToast) window.PortfolioToast.show("Link copied!", "success");
         });
         if (window.lucide) lucide.createIcons({ nodes: [modal] });
+      } else {
+        const wrap = modal.querySelector("#qr-svg-wrap");
+        if (wrap) wrap.innerHTML = qrSvg;
       }
       modal.classList.add("open");
     });
